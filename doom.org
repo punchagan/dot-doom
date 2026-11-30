@@ -2200,15 +2200,27 @@ else in the settings JSON is left untouched. NEW-NOTE-STATE (default
 (defvar pc/elfeed-db-save-timer nil
   "Timer for debounced elfeed database saves.")
 
+(defun pc/elfeed-db-git (&rest args)
+  "Run git with ARGS for the elfeed backup; non-nil on success."
+  (eql 0 (apply #'call-process "git" nil "*elfeed-db-backup*" nil args)))
+
 (defun pc/elfeed-db-save-and-backup ()
-  "Save the elfeed database and commit to git."
+  "Save the elfeed database and commit to git.
+Warn, rather than skip silently, when the backup can't happen."
   (when (and (boundp 'elfeed-db) elfeed-db)
     (elfeed-db-save)
-    (let ((default-directory elfeed-db-directory))
-      (when (file-exists-p ".git")
-        (call-process "git" nil "*elfeed-db-backup*" nil "add" "-A")
-        (call-process "git" nil "*elfeed-db-backup*" nil "commit" "-m" "auto-backup")
-        (call-process "git" nil "*elfeed-db-backup*" nil "push" "origin" "main")))))
+    (let ((default-directory (file-name-as-directory elfeed-db-directory)))
+      (cond
+       ((not (file-exists-p ".git"))
+        (display-warning 'elfeed-db-backup
+                         (format "Not backed up: no git repo in %s" default-directory)))
+       ((not (and (pc/elfeed-db-git "add" "-A")
+                  ;; Nothing staged is fine; there may still be commits to push.
+                  (or (pc/elfeed-db-git "diff" "--cached" "--quiet")
+                      (pc/elfeed-db-git "commit" "-m" "auto-backup"))
+                  (pc/elfeed-db-git "push" "origin" "main")))
+        (display-warning 'elfeed-db-backup
+                         "Backup failed; see the *elfeed-db-backup* buffer"))))))
 
 (defun pc/elfeed-db-save-soon ()
   "Schedule a database save after 10 seconds of idle."
