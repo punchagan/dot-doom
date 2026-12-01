@@ -1233,30 +1233,83 @@ from `pc/create-weekly' itself."
        nil 'tree))
     (org-set-tags (delete-dups tags))))
 
-(defun pc/rename-file-link (new-name)
-  "Rename the file linked at point to NEW-NAME and update the link.
-The extension and directory are kept.  Meant for the photo thumbnails in
-the picks.org that `weekly picks' writes: rename a photo by what it shows,
-then copy the (now updated) link into a draft post.  ox-hugo copies images
-by basename, so use names that are unique across posts."
-  (interactive "sNew name (no extension): ")
-  (let ((link (org-element-context)))
+(defvar pc/blog-image-directory "~/Pictures/blog/"
+  "Where `pc/rename-blog-image-link' keeps the photos used in posts.")
+
+(defvar pc/hugo-image-directory
+  "~/code/my-repos/punchagan.muse-amuse.in/static/ox-hugo/"
+  "Where ox-hugo puts the images of published posts.")
+
+(defun pc/slugify (title)
+  "Return TITLE as a lower case, hyphenated file name."
+  (let ((slug (replace-regexp-in-string "['’]" "" (downcase title))))
+    (string-trim (replace-regexp-in-string "[^[:alnum:]]+" "-" slug)
+                 "-+" "-+")))
+
+(defun pc/rename-blog-image-link (title name)
+  "Move the image linked at point to NAME, and give it TITLE.
+It goes to `pc/blog-image-directory', keeping its extension, and the link
+is updated.  A non-blank TITLE becomes the :alt and :title in an
+#+ATTR_HTML line above the link.  Interactively, NAME starts out as a slug
+of TITLE.  Meant for the photo thumbnails in the picks.org that `weekly
+picks' writes: that folder is temporary, so rename a photo by what it
+shows and it is kept, then copy the (now updated) link into a draft post.
+ox-hugo copies images by basename, so a name already used by a post is
+refused."
+  (interactive
+   (let* ((title (read-string "Title: "))
+          (name (read-string "File name (no extension): "
+                             (pc/slugify title))))
+     (list title name)))
+  (let ((link (org-element-context))
+        (title (string-trim title)))
     (unless (and (eq (org-element-type link) 'link)
                  (equal (org-element-property :type link) "file"))
       (user-error "Not on a file link"))
+    (when (or (string-blank-p name) (string-search "/" name))
+      (user-error "Give a plain file name"))
     (let* ((old (expand-file-name (org-element-property :path link)))
-           (new (expand-file-name
-                 (concat new-name "." (file-name-extension old))
-                 (file-name-directory old)))
+           (file (concat name "." (file-name-extension old)))
+           (new (expand-file-name file pc/blog-image-directory))
            (beg (org-element-property :begin link))
            (end (- (org-element-property :end link)
-                   (org-element-property :post-blank link))))
+                   (org-element-property :post-blank link)))
+           (prefix (save-excursion
+                     (goto-char beg)
+                     (buffer-substring-no-properties
+                      (line-beginning-position) beg)))
+           (bullet (string-match
+                    "\\`\\([ \t]*\\)\\(?:[-+]\\|[0-9]+[.)]\\)[ \t]+\\'" prefix))
+           (indent (cond (bullet (concat (match-string 1 prefix) "  "))
+                         ((string-blank-p prefix) prefix))))
+      (unless (or indent (string-empty-p title))
+        (user-error "Put the link on its own line to give it a title"))
+      (unless (file-exists-p old) (user-error "%s does not exist" old))
       (when (file-exists-p new) (user-error "%s already exists" new))
+      (when (file-exists-p (expand-file-name file pc/hugo-image-directory))
+        (user-error "A post already has an image called %s" file))
+      (make-directory (file-name-directory new) t)
       (rename-file old new)
       (save-excursion
         (delete-region beg end)
         (goto-char beg)
-        (insert (format "[[file:%s]]" (abbreviate-file-name new))))
+        (insert (format "[[file:%s]]" (abbreviate-file-name new)))
+        (unless (string-empty-p title)
+          (goto-char beg)
+          (if bullet
+              (progn (delete-horizontal-space)
+                     (insert "\n" indent))
+            ;; Drop an earlier ATTR_HTML line, keeping other attributes.
+            (forward-line 0)
+            (save-excursion
+              (let ((case-fold-search t))
+                (while (and (zerop (forward-line -1))
+                            (looking-at-p "[ \t]*#\\+attr_"))
+                  (when (looking-at-p "[ \t]*#\\+attr_html:")
+                    (delete-region (point) (line-beginning-position 2))))))
+            (back-to-indentation))
+          (insert (format "#+ATTR_HTML: :alt %s :title %s\n%s"
+                          title title indent))))
       (org-redisplay-inline-images))))
 
 (use-package! image-triage
