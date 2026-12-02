@@ -1418,10 +1418,9 @@ else in the settings JSON is left untouched. NEW-NOTE-STATE (default
   :defer t
   :commands (elfeed-web-start))
 
-(use-package! elfeed-goodies
-  :bind
-  (:map elfeed-show-mode-map
-        ("q" . elfeed-goodies/delete-pane)))
+(map! :after elfeed
+      :map elfeed-show-mode-map
+      "q" #'+rss/delete-pane)
 
 (defun pc/set-elfeed-feeds ()
   "Set elfeed-feeds from the org file."

@@ -2219,7 +2219,7 @@ else in the settings JSON is left untouched. NEW-NOTE-STATE (default
 (after! org
   (require 'org-bookmark-heading))
 #+end_src
-** Elfeed +Org +Goodies +Web
+** Elfeed +Org +Web
 #+begin_src emacs-lisp :tangle packages.el
 (package! elfeed-web
   :recipe (:host github :repo "emacs-elfeed/elfeed-web"))
@@ -2232,10 +2232,9 @@ else in the settings JSON is left untouched. NEW-NOTE-STATE (default
 #+end_src
 
 #+begin_src emacs-lisp
-(use-package! elfeed-goodies
-  :bind
-  (:map elfeed-show-mode-map
-        ("q" . elfeed-goodies/delete-pane)))
+(map! :after elfeed
+      :map elfeed-show-mode-map
+      "q" #'+rss/delete-pane)
 #+end_src
 
 *** Helper to update elfeed feed list
