@@ -1428,6 +1428,23 @@ else in the settings JSON is left untouched. NEW-NOTE-STATE (default
   (interactive)
   (rmh-elfeed-org-process rmh-elfeed-org-files rmh-elfeed-org-tree-id))
 
+(defvar elfeed-user-agent)
+
+(defvar pc/elfeed-user-agents '(("isignal.in" . "curl/8.5.0"))
+  "Alist of (DOMAIN . USER-AGENT) overriding `elfeed-user-agent'.")
+
+(defun pc/elfeed-with-site-user-agent (fn url &rest args)
+  "Call FN with URL and ARGS, using the user agent configured for URL's domain."
+  (let* ((host (or (url-host (url-generic-parse-url url)) ""))
+         (match (seq-find (lambda (site)
+                            (or (string= host (car site))
+                                (string-suffix-p (concat "." (car site)) host)))
+                          pc/elfeed-user-agents))
+         (elfeed-user-agent (if match (cdr match) elfeed-user-agent)))
+    (apply fn url args)))
+
+(advice-add 'elfeed--fetch-url-curl :around #'pc/elfeed-with-site-user-agent)
+
 (defvar pc/elfeed-db-save-timer nil
   "Timer for debounced elfeed database saves.")
 

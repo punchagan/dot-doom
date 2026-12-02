@@ -2247,6 +2247,30 @@ else in the settings JSON is left untouched. NEW-NOTE-STATE (default
   (rmh-elfeed-org-process rmh-elfeed-org-files rmh-elfeed-org-tree-id))
 #+end_src
 
+*** Per-site user agents
+
+ISignal (formerly India Spend) returns a 403 to elfeed's default user agent.
+Elfeed fetches with curl, so identify as curl for that site only.
+
+#+begin_src emacs-lisp
+(defvar elfeed-user-agent)
+
+(defvar pc/elfeed-user-agents '(("isignal.in" . "curl/8.5.0"))
+  "Alist of (DOMAIN . USER-AGENT) overriding `elfeed-user-agent'.")
+
+(defun pc/elfeed-with-site-user-agent (fn url &rest args)
+  "Call FN with URL and ARGS, using the user agent configured for URL's domain."
+  (let* ((host (or (url-host (url-generic-parse-url url)) ""))
+         (match (seq-find (lambda (site)
+                            (or (string= host (car site))
+                                (string-suffix-p (concat "." (car site)) host)))
+                          pc/elfeed-user-agents))
+         (elfeed-user-agent (if match (cdr match) elfeed-user-agent)))
+    (apply fn url args)))
+
+(advice-add 'elfeed--fetch-url-curl :around #'pc/elfeed-with-site-user-agent)
+#+end_src
+
 *** Back-up elfeed DB to git repo
 
 #+begin_src emacs-lisp
