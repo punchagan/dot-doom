@@ -113,10 +113,5 @@
 (package! h2o
   :recipe (:local-repo "~/code/my-repos/h2o"))
 
-(package! org-social
-  :recipe (:host github
-           :repo "tanrax/org-social.el"
-           :branch "develop"))
-
 (package! org-novelist
   :recipe (:host github :repo "sympodius/org-novelist" :branch "development" :files ("*.el")))

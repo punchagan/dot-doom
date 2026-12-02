@@ -2358,7 +2358,7 @@ Previously, doom supported a +contacts flag to org. But, it no longer exists.
   :recipe (:local-repo "~/code/my-repos/h2o"))
 #+end_src
 
-** Org Social
+** COMMENT Org Social
 
 #+begin_src emacs-lisp :tangle packages.el
 (package! org-social
