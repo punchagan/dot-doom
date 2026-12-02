@@ -1445,6 +1445,12 @@ else in the settings JSON is left untouched. NEW-NOTE-STATE (default
 
 (advice-add 'elfeed--fetch-url-curl :around #'pc/elfeed-with-site-user-agent)
 
+(defun pc/elfeed-skip-leading-whitespace (&rest _)
+  "Move point past any whitespace before the start of a feed."
+  (skip-chars-forward " \t\r\n"))
+
+(advice-add 'elfeed--update-feed-parse :before #'pc/elfeed-skip-leading-whitespace)
+
 (defvar pc/elfeed-db-save-timer nil
   "Timer for debounced elfeed database saves.")
 

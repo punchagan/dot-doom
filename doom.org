@@ -2271,6 +2271,20 @@ Elfeed fetches with curl, so identify as curl for that site only.
 (advice-add 'elfeed--fetch-url-curl :around #'pc/elfeed-with-site-user-agent)
 #+end_src
 
+*** Skip whitespace at the start of feeds
+
+Some feeds (like [[https://behanbox.com/feed/][BehanBox]]) have whitespace before the XML declaration. That's
+invalid XML, and elfeed fails with "Unknown feed type". Remove this if elfeed or
+the feed gets fixed.
+
+#+begin_src emacs-lisp
+(defun pc/elfeed-skip-leading-whitespace (&rest _)
+  "Move point past any whitespace before the start of a feed."
+  (skip-chars-forward " \t\r\n"))
+
+(advice-add 'elfeed--update-feed-parse :before #'pc/elfeed-skip-leading-whitespace)
+#+end_src
+
 *** Back-up elfeed DB to git repo
 
 #+begin_src emacs-lisp
