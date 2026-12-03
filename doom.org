@@ -2225,10 +2225,28 @@ else in the settings JSON is left untouched. NEW-NOTE-STATE (default
   :recipe (:host github :repo "emacs-elfeed/elfeed-web"))
 #+end_src
 
+By default, elfeed-web uses a new random seed for its webids in every Emacs
+session. Elfeed Offline saves webids with pending tag changes, and those changes
+get dropped if the ids change before they're synced. So, generate a seed once and
+keep it in a file outside this repo.
+
 #+begin_src  emacs-lisp
+(defun pc/elfeed-web-webid-seed ()
+  "Return a persistent seed for elfeed-web's webids, creating it if needed."
+  (let ((file (expand-file-name "elfeed-web-webid-seed" doom-data-dir)))
+    (unless (file-exists-p file)
+      (make-directory (file-name-directory file) t)
+      (with-file-modes #o600
+        (write-region (secure-hash 'sha256 'iv-auto 64) nil file nil 'silent)))
+    (with-temp-buffer
+      (insert-file-contents file)
+      (string-trim (buffer-string)))))
+
 (use-package! elfeed-web
   :defer t
-  :commands (elfeed-web-start))
+  :commands (elfeed-web-start)
+  :init
+  (setq elfeed-web-webid-seed (pc/elfeed-web-webid-seed)))
 #+end_src
 
 #+begin_src emacs-lisp

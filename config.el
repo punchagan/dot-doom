@@ -1414,9 +1414,22 @@ else in the settings JSON is left untouched. NEW-NOTE-STATE (default
 (after! org
   (require 'org-bookmark-heading))
 
+(defun pc/elfeed-web-webid-seed ()
+  "Return a persistent seed for elfeed-web's webids, creating it if needed."
+  (let ((file (expand-file-name "elfeed-web-webid-seed" doom-data-dir)))
+    (unless (file-exists-p file)
+      (make-directory (file-name-directory file) t)
+      (with-file-modes #o600
+        (write-region (secure-hash 'sha256 'iv-auto 64) nil file nil 'silent)))
+    (with-temp-buffer
+      (insert-file-contents file)
+      (string-trim (buffer-string)))))
+
 (use-package! elfeed-web
   :defer t
-  :commands (elfeed-web-start))
+  :commands (elfeed-web-start)
+  :init
+  (setq elfeed-web-webid-seed (pc/elfeed-web-webid-seed)))
 
 (map! :after elfeed
       :map elfeed-show-mode-map
