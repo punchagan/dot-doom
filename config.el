@@ -1429,7 +1429,11 @@ else in the settings JSON is left untouched. NEW-NOTE-STATE (default
   :defer t
   :commands (elfeed-web-start)
   :init
-  (setq elfeed-web-webid-seed (pc/elfeed-web-webid-seed)))
+  (setq elfeed-web-webid-seed (pc/elfeed-web-webid-seed)
+        ;; Serve Elfeed Offline (built with `dune build -w @web/dist') instead
+        ;; of elfeed-web's default UI
+        elfeed-web-data-root
+        (expand-file-name "~/code/my-repos/elfeed-offline/_build/default/web/dist/")))
 
 (map! :after elfeed
       :map elfeed-show-mode-map
