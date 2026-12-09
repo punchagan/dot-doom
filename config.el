@@ -1310,7 +1310,7 @@ refused."
             (back-to-indentation))
           (insert (format "#+ATTR_HTML: :alt %s :title %s\n%s"
                           title title indent))))
-      (org-redisplay-inline-images))))
+      (org-link-preview-clear))))
 
 (use-package! image-triage
   :commands (image-triage-directory image-triage-tree))
