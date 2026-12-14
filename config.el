@@ -1435,6 +1435,17 @@ else in the settings JSON is left untouched. NEW-NOTE-STATE (default
         elfeed-web-data-root
         (expand-file-name "~/code/my-repos/elfeed-offline/_build/default/web/dist/")))
 
+(defun pc/elfeed-web-ensure-started ()
+  "Start the elfeed-web server, unless it is already running.
+`elfeed-web-start' restarts a running server, so don't call it blindly."
+  (require 'elfeed-web)
+  (unless (and elfeed-web-enabled (httpd-running-p))
+    (elfeed-web-start)))
+
+;; Opening elfeed (M-x elfeed) also starts the web server, so Elfeed Offline
+;; can be used without a separate `elfeed-web-start'.
+(add-hook 'elfeed-search-mode-hook #'pc/elfeed-web-ensure-started)
+
 (map! :after elfeed
       :map elfeed-show-mode-map
       "q" #'+rss/delete-pane)
