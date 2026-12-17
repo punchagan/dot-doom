@@ -1903,7 +1903,8 @@ confirming."
     ;; feed it TITLE instead of prompting a second time.
     (cl-letf (((symbol-function 'read-from-minibuffer) (lambda (&rest _) title)))
       (org-capture nil "b"))
-    (org-entry-put (point) "EXPORT_OPTIONS" "H:0 tags:nil")
+    ;; No H:0: sections export as real headings (styled light in the theme).
+    (org-entry-put (point) "EXPORT_OPTIONS" "tags:nil")
     (dolist (entry entries)
       (org-paste-subtree 2 entry))
     (let ((habits (pc/habit-weekly-report start-day end-day)))
