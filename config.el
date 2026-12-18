@@ -3,161 +3,161 @@
   ;;; DONOT EDIT THIS FILE DIRECTLY
   ;;; Generated from doom.org using org-babel-tangle
 
-  ;; Place your private configuration here! Remember, you do not need to run 'doom
-  ;; sync' after modifying this file!
+;; Place your private configuration here! Remember, you do not need to run 'doom
+;; sync' after modifying this file!
 
-  ;; Some functionality uses this to identify you, e.g. GPG configuration, email
-  ;; clients, file templates and snippets. It is optional.
-  ;; (setq user-full-name "John Doe"
-  ;;       user-mail-address "john@doe.com")
+;; Some functionality uses this to identify you, e.g. GPG configuration, email
+;; clients, file templates and snippets. It is optional.
+;; (setq user-full-name "John Doe"
+;;       user-mail-address "john@doe.com")
 
-  ;; Doom exposes five (optional) variables for controlling fonts in Doom:
-  ;;
-  ;; - `doom-font' -- the primary font to use
-  ;; - `doom-variable-pitch-font' -- a non-monospace font (where applicable)
-  ;; - `doom-big-font' -- used for `doom-big-font-mode'; use this for
-  ;;   presentations or streaming.
-  ;; - `doom-symbol-font' -- for symbols
-  ;; - `doom-serif-font' -- for the `fixed-pitch-serif' face
-  ;;
-  ;; See 'C-h v doom-font' for documentation and more examples of what they
-  ;; accept. For example:
-  ;;
-  ;;(setq doom-font (font-spec :family "Fira Code" :size 12 :weight 'semi-light)
-  ;;      doom-variable-pitch-font (font-spec :family "Fira Sans" :size 13))
-  ;;
-  ;; If you or Emacs can't find your font, use 'M-x describe-font' to look them
-  ;; up, `M-x eval-region' to execute elisp code, and 'M-x doom/reload-font' to
-  ;; refresh your font settings. If Emacs still can't find your font, it likely
-  ;; wasn't installed correctly. Font issues are rarely Doom issues!
+;; Doom exposes five (optional) variables for controlling fonts in Doom:
+;;
+;; - `doom-font' -- the primary font to use
+;; - `doom-variable-pitch-font' -- a non-monospace font (where applicable)
+;; - `doom-big-font' -- used for `doom-big-font-mode'; use this for
+;;   presentations or streaming.
+;; - `doom-symbol-font' -- for symbols
+;; - `doom-serif-font' -- for the `fixed-pitch-serif' face
+;;
+;; See 'C-h v doom-font' for documentation and more examples of what they
+;; accept. For example:
+;;
+;;(setq doom-font (font-spec :family "Fira Code" :size 12 :weight 'semi-light)
+;;      doom-variable-pitch-font (font-spec :family "Fira Sans" :size 13))
+;;
+;; If you or Emacs can't find your font, use 'M-x describe-font' to look them
+;; up, `M-x eval-region' to execute elisp code, and 'M-x doom/reload-font' to
+;; refresh your font settings. If Emacs still can't find your font, it likely
+;; wasn't installed correctly. Font issues are rarely Doom issues!
 
-  ;; There are two ways to load a theme. Both assume the theme is installed and
-  ;; available. You can either set `doom-theme' or manually load a theme with the
-  ;; `load-theme' function. This is the default:
-  ;; (setq doom-theme 'doom-one)
+;; There are two ways to load a theme. Both assume the theme is installed and
+;; available. You can either set `doom-theme' or manually load a theme with the
+;; `load-theme' function. This is the default:
+;; (setq doom-theme 'doom-one)
 
-  ;; This determines the style of line numbers in effect. If set to `nil', line
-  ;; numbers are disabled. For relative line numbers, set this to `relative'.
-  ;; (setq display-line-numbers-type t)
+;; This determines the style of line numbers in effect. If set to `nil', line
+;; numbers are disabled. For relative line numbers, set this to `relative'.
+;; (setq display-line-numbers-type t)
 
-  ;; If you use `org' and don't want your org files in the default location below,
-  ;; change `org-directory'. It must be set before org loads!
-  ;; (setq org-directory "~/org/")
+;; If you use `org' and don't want your org files in the default location below,
+;; change `org-directory'. It must be set before org loads!
+;; (setq org-directory "~/org/")
 
-  ;; Whenever you reconfigure a package, make sure to wrap your config in an
-  ;; `after!' block, otherwise Doom's defaults may override your settings. E.g.
-  ;;
-  ;;   (after! PACKAGE
-  ;;     (setq x y))
-  ;;
-  ;; The exceptions to this rule:
-  ;;
-  ;;   - Setting file/directory variables (like `org-directory')
-  ;;   - Setting variables which explicitly tell you to set them before their
-  ;;     package is loaded (see 'C-h v VARIABLE' to look up their documentation).
-  ;;   - Setting doom variables (which start with 'doom-' or '+').
-  ;;
-  ;; Here are some additional functions/macros that will help you configure Doom.
-  ;;
-  ;; - `load!' for loading external *.el files relative to this one
-  ;; - `use-package!' for configuring packages
-  ;; - `after!' for running code after a package has loaded
-  ;; - `add-load-path!' for adding directories to the `load-path', relative to
-  ;;   this file. Emacs searches the `load-path' when you load packages with
-  ;;   `require' or `use-package'.
-  ;; - `map!' for binding new keys
-  ;;
-  ;; To get information about any of these functions/macros, move the cursor over
-  ;; the highlighted symbol at press 'K' (non-evil users must press 'C-c c k').
-  ;; This will open documentation for it, including demos of how they are used.
-  ;; Alternatively, use `C-h o' to look up a symbol (functions, variables, faces,
-  ;; etc).
-  ;;
-  ;; You can also try 'gd' (or 'C-c c d') to jump to their definition and see how
-  ;; they are implemented.
+;; Whenever you reconfigure a package, make sure to wrap your config in an
+;; `after!' block, otherwise Doom's defaults may override your settings. E.g.
+;;
+;;   (after! PACKAGE
+;;     (setq x y))
+;;
+;; The exceptions to this rule:
+;;
+;;   - Setting file/directory variables (like `org-directory')
+;;   - Setting variables which explicitly tell you to set them before their
+;;     package is loaded (see 'C-h v VARIABLE' to look up their documentation).
+;;   - Setting doom variables (which start with 'doom-' or '+').
+;;
+;; Here are some additional functions/macros that will help you configure Doom.
+;;
+;; - `load!' for loading external *.el files relative to this one
+;; - `use-package!' for configuring packages
+;; - `after!' for running code after a package has loaded
+;; - `add-load-path!' for adding directories to the `load-path', relative to
+;;   this file. Emacs searches the `load-path' when you load packages with
+;;   `require' or `use-package'.
+;; - `map!' for binding new keys
+;;
+;; To get information about any of these functions/macros, move the cursor over
+;; the highlighted symbol at press 'K' (non-evil users must press 'C-c c k').
+;; This will open documentation for it, including demos of how they are used.
+;; Alternatively, use `C-h o' to look up a symbol (functions, variables, faces,
+;; etc).
+;;
+;; You can also try 'gd' (or 'C-c c d') to jump to their definition and see how
+;; they are implemented.
 
-  (defun pc/tangle-doom-org (&optional arg)
-    "Tangle the file to update doom config files."
-    (interactive "P")
-    (let* ((time (current-time))
-           (org-babel-tangle-comment-format-beg "%source-name starts here"))
-      (when current-prefix-arg
-        ;; Make and load init.el
-        (org-babel-tangle)
-        ;; Acknowledgement
-        (message
-         "Tangled config.el,init.el,packages.el, … %.06f seconds."
-         (float-time (time-since time))))))
+(defun pc/tangle-doom-org (&optional arg)
+  "Tangle the file to update doom config files."
+  (interactive "P")
+  (let* ((time (current-time))
+         (org-babel-tangle-comment-format-beg "%source-name starts here"))
+    (when current-prefix-arg
+      ;; Make and load init.el
+      (org-babel-tangle)
+      ;; Acknowledgement
+      (message
+       "Tangled config.el,init.el,packages.el, … %.06f seconds."
+       (float-time (time-since time))))))
 
-  (setq user-full-name    "Puneeth Chaganti"
-        user-mail-address "punchagan@muse-amuse.in")
+(setq user-full-name    "Puneeth Chaganti"
+      user-mail-address "punchagan@muse-amuse.in")
 
-  (pcase (system-name)
-    ("haalbai" (setq pc/code-directory "~/code/"))
-    ("chandrahara" (setq pc/code-directory "~/software/")))
+(pcase (system-name)
+  ("haalbai" (setq pc/code-directory "~/code/"))
+  ("chandrahara" (setq pc/code-directory "~/software/")))
 
-  (after! auth-source
-          (setq auth-sources '("~/.authinfo.gpg")))
+(after! auth-source
+  (setq auth-sources '("~/.authinfo.gpg")))
 
-  (defun pc/get-random-quote ()
-    (require 'json)
-    (let ((json-array-type 'list)
-          (quotes-file (expand-file-name "quotes.json" user-emacs-directory)))
-      (when (file-exists-p quotes-file)
-        (let* ((quotes (json-read-file quotes-file))
-               (n (random (length quotes)))
-               (q (nth n quotes))
-               (text (cdr (assoc 'body q)))
-               (source (cdr (assoc 'source q))))
-          (format "%s — %s" text source)))))
+(defun pc/get-random-quote ()
+  (require 'json)
+  (let ((json-array-type 'list)
+        (quotes-file (expand-file-name "quotes.json" user-emacs-directory)))
+    (when (file-exists-p quotes-file)
+      (let* ((quotes (json-read-file quotes-file))
+             (n (random (length quotes)))
+             (q (nth n quotes))
+             (text (cdr (assoc 'body q)))
+             (source (cdr (assoc 'source q))))
+        (format "%s — %s" text source)))))
 
-  (unless (boundp 'pc/quotes-timer)
-    (setq pc/quotes-timer
-          (run-with-idle-timer
-           300
-           'repeat-forever
-           (lambda () (message (pc/get-random-quote))))))
+(unless (boundp 'pc/quotes-timer)
+  (setq pc/quotes-timer
+        (run-with-idle-timer
+         300
+         'repeat-forever
+         (lambda () (message (pc/get-random-quote))))))
 
-  ;; No startup message
-  (setq inhibit-startup-message t)
+;; No startup message
+(setq inhibit-startup-message t)
 
-  (setq-default
-   initial-scratch-message
-   (format ";; Happy hacking, %s - Emacs ♥ you!\n\n" user-login-name))
+(setq-default
+ initial-scratch-message
+ (format ";; Happy hacking, %s - Emacs ♥ you!\n\n" user-login-name))
 
-  ;; No tool-bar, menu-bar and scroll-bar
-  (tool-bar-mode   -1)
-  (menu-bar-mode   -1)
-  (scroll-bar-mode -1)
+;; No tool-bar, menu-bar and scroll-bar
+(tool-bar-mode   -1)
+(menu-bar-mode   -1)
+(scroll-bar-mode -1)
 
-  ;; More prominent window divider
-  (window-divider-mode 1)
+;; More prominent window divider
+(window-divider-mode 1)
 
-  ;; Basic preferences (taken from purcell)
-  (setq-default
-   bookmark-default-file (expand-file-name ".bookmarks.el" user-emacs-directory)
-   buffers-menu-max-size 30
-   case-fold-search t
-   column-number-mode t
-   confirm-kill-emacs nil
-   indent-tabs-mode nil
-   create-lockfiles nil
-   auto-save-default nil
-   mouse-yank-at-point t
-   save-interprogram-paste-before-kill t
-   scroll-preserve-screen-position 'always
-   set-mark-command-repeat-pop t
-   tooltip-delay 1.5
-   truncate-lines nil
-   truncate-partial-width-windows nil)
+;; Basic preferences (taken from purcell)
+(setq-default
+ bookmark-default-file (expand-file-name ".bookmarks.el" user-emacs-directory)
+ buffers-menu-max-size 30
+ case-fold-search t
+ column-number-mode t
+ confirm-kill-emacs nil
+ indent-tabs-mode nil
+ create-lockfiles nil
+ auto-save-default nil
+ mouse-yank-at-point t
+ save-interprogram-paste-before-kill t
+ scroll-preserve-screen-position 'always
+ set-mark-command-repeat-pop t
+ tooltip-delay 1.5
+ truncate-lines nil
+ truncate-partial-width-windows nil)
 
-  (add-hook 'after-init-hook 'delete-selection-mode)
+(add-hook 'after-init-hook 'delete-selection-mode)
 
-  (add-hook 'after-init-hook 'global-auto-revert-mode)
-  (setq global-auto-revert-non-file-buffers t
-        auto-revert-verbose nil)
+(add-hook 'after-init-hook 'global-auto-revert-mode)
+(setq global-auto-revert-non-file-buffers t
+      auto-revert-verbose nil)
 
-  (add-hook 'after-init-hook 'transient-mark-mode)
+(add-hook 'after-init-hook 'transient-mark-mode)
 
 ;; change all prompts to y or n
 (fset 'yes-or-no-p 'y-or-n-p)
@@ -166,11 +166,11 @@
 ;; initially-worrisome “narrow-to-region”, C-x n n.
 (setq-default disabled-command-function nil)
 
-  (set-default-coding-systems 'utf-8-unix)
+(set-default-coding-systems 'utf-8-unix)
 
-  ;; Don't prompt to confirm theme safety. This avoids problems with
-  ;; first-time startup on Emacs > 26.3.
-  (setq custom-safe-themes t)
+;; Don't prompt to confirm theme safety. This avoids problems with
+;; first-time startup on Emacs > 26.3.
+(setq custom-safe-themes t)
 
 (setq doom-theme 'leuven)
 
@@ -187,132 +187,132 @@
   (interactive)
   (pc/load-theme 'leuven-dark))
 
-  (when (boundp 'display-fill-column-indicator)
-    (setq-default indicate-buffer-boundaries 'left)
-    (setq-default display-fill-column-indicator-character ?│)
-    (add-hook 'prog-mode-hook 'display-fill-column-indicator-mode))
+(when (boundp 'display-fill-column-indicator)
+  (setq-default indicate-buffer-boundaries 'left)
+  (setq-default display-fill-column-indicator-character ?│)
+  (add-hook 'prog-mode-hook 'display-fill-column-indicator-mode))
 
-  (when (fboundp 'so-long-enable)
-    (add-hook 'after-init-hook 'so-long-enable))
+(when (fboundp 'so-long-enable)
+  (add-hook 'after-init-hook 'so-long-enable))
 
-  (defun ffap-vlf ()
-    "Find file at point with VLF."
-    (interactive)
-    (let ((file (ffap-file-at-point)))
-      (unless (file-exists-p file)
-        (error "File does not exist: %s" file))
-      (vlf file)))
+(defun ffap-vlf ()
+  "Find file at point with VLF."
+  (interactive)
+  (let ((file (ffap-file-at-point)))
+    (unless (file-exists-p file)
+      (error "File does not exist: %s" file))
+    (vlf file)))
 
-  ;; New location for backups.
-  (setq backup-directory-alist
-        `(("." . ,(expand-file-name "backups" user-emacs-directory))))
+;; New location for backups.
+(setq backup-directory-alist
+      `(("." . ,(expand-file-name "backups" user-emacs-directory))))
 
-  ;; Silently delete execess backup versions
-  (setq delete-old-versions t)
+;; Silently delete execess backup versions
+(setq delete-old-versions t)
 
-  ;; Only keep the last 3 backups of a file.
-  (setq kept-old-versions 3)
+;; Only keep the last 3 backups of a file.
+(setq kept-old-versions 3)
 
-  ;; Even version controlled files get to be backed up.
-  (setq vc-make-backup-files t)
+;; Even version controlled files get to be backed up.
+(setq vc-make-backup-files t)
 
-  ;; Use version numbers for backup files.
-  (setq version-control t)
+;; Use version numbers for backup files.
+(setq version-control t)
 
 (add-hook 'before-save-hook 'whitespace-cleanup)
 
-  (setq-default fill-column 79)
+(setq-default fill-column 79)
 
-  (defun pc/screenshot-svg ()
-    "Save a screenshot of the current frame as an SVG image.
+(defun pc/screenshot-svg ()
+  "Save a screenshot of the current frame as an SVG image.
   Saves to a temp file and puts the filename in the kill ring."
-    (interactive)
-    (let* ((filename (make-temp-file "Emacs" nil ".svg"))
-           (data (x-export-frames nil 'svg)))
-      (with-temp-file filename
-        (insert data))
-      (kill-new filename)
-      (message filename)))
+  (interactive)
+  (let* ((filename (make-temp-file "Emacs" nil ".svg"))
+         (data (x-export-frames nil 'svg)))
+    (with-temp-file filename
+      (insert data))
+    (kill-new filename)
+    (message filename)))
 
 (with-eval-after-load 'python
   (set-eglot-client! '(python-mode python-ts-mode) '("ty" "server")))
 
-  (use-package! magit
-    :bind
-    ("C-x g" . magit-status-here)
-    ("C-c B" . magit-blame)
-    :custom
-    ;; Show word diffs for current hunk
-    (magit-diff-refine-hunk t)
-    (magit-repository-directories `((,pc/code-directory . 3)
-                                    ("~" . 0)
-                                    ("~/.life-in-plain-text/" . 0)))
-    ;; Do not ask about this variable when cloning.
-    (magit-clone-set-remote.pushDefault t))
+(use-package! magit
+  :bind
+  ("C-x g" . magit-status-here)
+  ("C-c B" . magit-blame)
+  :custom
+  ;; Show word diffs for current hunk
+  (magit-diff-refine-hunk t)
+  (magit-repository-directories `((,pc/code-directory . 3)
+                                  ("~" . 0)
+                                  ("~/.life-in-plain-text/" . 0)))
+  ;; Do not ask about this variable when cloning.
+  (magit-clone-set-remote.pushDefault t))
 
-  ;; Incremental blame?
-  (use-package! git-blamed
-    :defer t)
+;; Incremental blame?
+(use-package! git-blamed
+  :defer t)
 
-  ;; Major mode for editing git configuration files
-  (use-package! git-modes
-    :defer t)
+;; Major mode for editing git configuration files
+(use-package! git-modes
+  :defer t)
 
-  ;; Highlight diffs
-  (use-package! diff-hl
-    :defer
-    :config
-    (global-diff-hl-mode))
+;; Highlight diffs
+(use-package! diff-hl
+  :defer
+  :config
+  (global-diff-hl-mode))
 
-  (use-package! magit-todos
-    :hook (magit-status-mode . magit-todos-mode)
-    :config
-    (setq magit-todos-exclude-globs '("*.css.map")))
+(use-package! magit-todos
+  :hook (magit-status-mode . magit-todos-mode)
+  :config
+  (setq magit-todos-exclude-globs '("*.css.map")))
 
 (which-function-mode)
 
-  (use-package! projectile
-    :custom
-    (projectile-project-search-path `((,pc/code-directory . 4)))
-    (projectile-auto-discover nil)
-    (projectile-indexing-method 'alien)
-    (projectile-sort-order 'recently-active)
-    :bind (:map projectile-mode-map
-                ("C-c p" . projectile-command-map)))
+(use-package! projectile
+  :custom
+  (projectile-project-search-path `((,pc/code-directory . 4)))
+  (projectile-auto-discover nil)
+  (projectile-indexing-method 'alien)
+  (projectile-sort-order 'recently-active)
+  :bind (:map projectile-mode-map
+              ("C-c p" . projectile-command-map)))
 
-  (use-package! ag
-    :defer t)
+(use-package! ag
+  :defer t)
 
-  (setq js-indent-level 2)
+(setq js-indent-level 2)
 
-  (defun pc/enable-minor-mode (my-pair)
-    "Enable minor mode if filename match the regexp.  MY-PAIR is a cons cell (regexp . minor-mode)."
-    (if (buffer-file-name)
-        (if (string-match (car my-pair) buffer-file-name)
-            (funcall (cdr my-pair)))))
+(defun pc/enable-minor-mode (my-pair)
+  "Enable minor mode if filename match the regexp.  MY-PAIR is a cons cell (regexp . minor-mode)."
+  (if (buffer-file-name)
+      (if (string-match (car my-pair) buffer-file-name)
+          (funcall (cdr my-pair)))))
 
-  (defun pc/disable-whitespace-cleanup ()
-    "Set whitespace-style to nil locally."
-    (interactive)
-    (setq-local whitespace-style nil))
+(defun pc/disable-whitespace-cleanup ()
+  "Set whitespace-style to nil locally."
+  (interactive)
+  (setq-local whitespace-style nil))
 
-  (use-package! prettier-js
-    :defer t
-    :config
-    (add-hook 'js-mode-hook 'prettier-js-mode)
-    (add-hook 'js-mode-hook #'pc/disable-whitespace-cleanup)
-    (add-hook 'js-jsx-mode-hook 'prettier-js-mode)
-    (add-hook 'js-jsx-mode-hook #'pc/disable-whitespace-cleanup)
-    (add-hook 'js2-mode-hook 'prettier-js-mode)
-    (add-hook 'js2-mode-hook #'pc/disable-whitespace-cleanup)
-    (add-hook 'typescript-mode-hook 'prettier-js-mode)
-    (add-hook 'typescript-mode-hook #'pc/disable-whitespace-cleanup)
-    (add-hook 'web-mode-hook #'(lambda ()
-                                 (pc/enable-minor-mode
-                                  '("\\.jsx?\\'" . prettier-js-mode)))))
+(use-package! prettier-js
+  :defer t
+  :config
+  (add-hook 'js-mode-hook 'prettier-js-mode)
+  (add-hook 'js-mode-hook #'pc/disable-whitespace-cleanup)
+  (add-hook 'js-jsx-mode-hook 'prettier-js-mode)
+  (add-hook 'js-jsx-mode-hook #'pc/disable-whitespace-cleanup)
+  (add-hook 'js2-mode-hook 'prettier-js-mode)
+  (add-hook 'js2-mode-hook #'pc/disable-whitespace-cleanup)
+  (add-hook 'typescript-mode-hook 'prettier-js-mode)
+  (add-hook 'typescript-mode-hook #'pc/disable-whitespace-cleanup)
+  (add-hook 'web-mode-hook #'(lambda ()
+                               (pc/enable-minor-mode
+                                '("\\.jsx?\\'" . prettier-js-mode)))))
 
-  (use-package! typescript-mode
-    :defer t)
+(use-package! typescript-mode
+  :defer t)
 
 (use-package! ocaml-eglot
   :ensure t
@@ -380,235 +380,235 @@
   ;; keyword in the sequence above (DRAFT) instead of TODO.
   (setq org-todo-repeat-to-state "TODO"))
 
-  (defun pc/html2org-clipboard ()
-    "Convert clipboard contents from HTML to Org and then paste (yank)."
-    (interactive)
-    (kill-new (shell-command-to-string "xclip -o -t text/html | pandoc -f html -t org"))
-    (yank))
+(defun pc/html2org-clipboard ()
+  "Convert clipboard contents from HTML to Org and then paste (yank)."
+  (interactive)
+  (kill-new (shell-command-to-string "xclip -o -t text/html | pandoc -f html -t org"))
+  (yank))
 
-  (setq org-complete-tags-always-offer-all-agenda-tags t)
+(setq org-complete-tags-always-offer-all-agenda-tags t)
 
-  (setq org-agenda-files
-        (expand-file-name "agenda-files.org" org-directory))
+(setq org-agenda-files
+      (expand-file-name "agenda-files.org" org-directory))
 
-  ;; Enable a bunch of things, since we are going to use them, anyway..
-  (require 'org-clock)
-  (require 'org-agenda)
-  (require 'org-capture)
+;; Enable a bunch of things, since we are going to use them, anyway..
+(require 'org-clock)
+(require 'org-agenda)
+(require 'org-capture)
 
-  (setq org-enforce-todo-dependencies t)
+(setq org-enforce-todo-dependencies t)
 
-  ;; Add a note whenever a task's deadline or scheduled date is changed.
-  (setq org-log-redeadline 'time)
-  (setq org-log-reschedule 'time)
+;; Add a note whenever a task's deadline or scheduled date is changed.
+(setq org-log-redeadline 'time)
+(setq org-log-reschedule 'time)
 
-  ;; How many days early a deadline item will begin showing up in your agenda list.
-  (setq org-deadline-warning-days 7)
+;; How many days early a deadline item will begin showing up in your agenda list.
+(setq org-deadline-warning-days 7)
 
-  ;; In the agenda view, days that have no associated tasks will still have a line showing the date.
-  (setq org-agenda-show-all-dates t)
+;; In the agenda view, days that have no associated tasks will still have a line showing the date.
+(setq org-agenda-show-all-dates t)
 
-  ;; Scheduled items marked as complete will not show up in your agenda view.
-  (setq org-agenda-skip-scheduled-if-done t)
-  (setq org-agenda-skip-deadline-if-done t)
+;; Scheduled items marked as complete will not show up in your agenda view.
+(setq org-agenda-skip-scheduled-if-done t)
+(setq org-agenda-skip-deadline-if-done t)
 
-  ;; Trim padding/verbose block headers in multi-block agendas (like
-  ;; the "a" Daily driver command) so more fits on screen at once.
-  (setq org-agenda-compact-blocks t)
+;; Trim padding/verbose block headers in multi-block agendas (like
+;; the "a" Daily driver command) so more fits on screen at once.
+(setq org-agenda-compact-blocks t)
 
-  ;; Doom defaults this to "-3d" (start the day-agenda 3 days in the
-  ;; past). That's what made "g" seem stuck on a stale date -- it
-  ;; wasn't broken, it was working as designed, just not the design we
-  ;; want. Start on the actual current day instead.
-  (setq org-agenda-start-day nil)
+;; Doom defaults this to "-3d" (start the day-agenda 3 days in the
+;; past). That's what made "g" seem stuck on a stale date -- it
+;; wasn't broken, it was working as designed, just not the design we
+;; want. Start on the actual current day instead.
+(setq org-agenda-start-day nil)
 
-  ;; When an entry has both a SCHEDULED and a DEADLINE, org-agenda
-  ;; shows it twice (once per date). Show only the deadline line --
-  ;; it's the more binding of the two.
-  (setq org-agenda-skip-scheduled-if-deadline-is-shown t)
+;; When an entry has both a SCHEDULED and a DEADLINE, org-agenda
+;; shows it twice (once per date). Show only the deadline line --
+;; it's the more binding of the two.
+(setq org-agenda-skip-scheduled-if-deadline-is-shown t)
 
-  ;; Only useful for entries with a specific time of day, which we
-  ;; don't really use yet -- mostly just empty vertical space otherwise.
-  (setq org-agenda-use-time-grid nil)
+;; Only useful for entries with a specific time of day, which we
+;; don't really use yet -- mostly just empty vertical space otherwise.
+(setq org-agenda-use-time-grid nil)
 
 (use-package! org-super-agenda
   :after org-agenda
   :config
   (org-super-agenda-mode 1))
 
-  (setq org-agenda-custom-commands
-        '(("a" "Daily driver"
-           ((agenda ""
-                    ((org-agenda-span 'day)
-                     (org-super-agenda-groups
-                      '((:name "Habits" :habit t)
-                        (:name "Important" :priority "A")
-                        ;; Dated DOING items get their own heading here
-                        ;; instead of falling into "Tasks" -- same
-                        ;; started-and-forgotten problem the undated
-                        ;; "In progress" block below covers.
-                        (:name "In progress" :todo "DOING")
-                        ;; A missed deadline needs urgent action; a missed
-                        ;; schedule just needs a new date -- kept separate.
-                        (:name "Overdue" :deadline past)
-                        (:name "Reschedule" :scheduled past)
-                        (:name "Upcoming" :deadline future :scheduled future)
-                        ;; Catch-all so today's ordinary items get a real
-                        ;; label instead of falling into the unnamed
-                        ;; default bucket. Matches John's "Tasks" group.
-                        (:name "Tasks" :not (:habit t))))))
-            ;; Undated DRAFT/TODO/DOING entries -- DRAFT unconditionally,
-            ;; TODO/DOING only when neither SCHEDULED nor DEADLINE is
-            ;; set. Split back into "In progress" (further along --
-            ;; already started) above "Needs review" via super-agenda
-            ;; groups.
-            (org-ql-block '(or (todo "DRAFT")
-                                (and (todo "TODO" "DOING")
-                                     (not (or (scheduled) (deadline)))))
-                          ((org-ql-block-header "")
-                           (org-super-agenda-groups
-                            '((:name "In progress" :todo "DOING")
-                              (:name "Needs review" :todo ("DRAFT" "TODO"))))))))))
+(setq org-agenda-custom-commands
+      '(("a" "Daily driver"
+         ((agenda ""
+                  ((org-agenda-span 'day)
+                   (org-super-agenda-groups
+                    '((:name "Habits" :habit t)
+                      (:name "Important" :priority "A")
+                      ;; Dated DOING items get their own heading here
+                      ;; instead of falling into "Tasks" -- same
+                      ;; started-and-forgotten problem the undated
+                      ;; "In progress" block below covers.
+                      (:name "In progress" :todo "DOING")
+                      ;; A missed deadline needs urgent action; a missed
+                      ;; schedule just needs a new date -- kept separate.
+                      (:name "Overdue" :deadline past)
+                      (:name "Reschedule" :scheduled past)
+                      (:name "Upcoming" :deadline future :scheduled future)
+                      ;; Catch-all so today's ordinary items get a real
+                      ;; label instead of falling into the unnamed
+                      ;; default bucket. Matches John's "Tasks" group.
+                      (:name "Tasks" :not (:habit t))))))
+          ;; Undated DRAFT/TODO/DOING entries -- DRAFT unconditionally,
+          ;; TODO/DOING only when neither SCHEDULED nor DEADLINE is
+          ;; set. Split back into "In progress" (further along --
+          ;; already started) above "Needs review" via super-agenda
+          ;; groups.
+          (org-ql-block '(or (todo "DRAFT")
+                             (and (todo "TODO" "DOING")
+                                  (not (or (scheduled) (deadline)))))
+                        ((org-ql-block-header "")
+                         (org-super-agenda-groups
+                          '((:name "In progress" :todo "DOING")
+                            (:name "Needs review" :todo ("DRAFT" "TODO"))))))))))
 
-  (defface pc/agenda-draft-face
-    '((t :background "#d33682" :foreground "white" :extend t))
-    "Loud face for DRAFT entries in the agenda.")
+(defface pc/agenda-draft-face
+  '((t :background "#d33682" :foreground "white" :extend t))
+  "Loud face for DRAFT entries in the agenda.")
 
-  (defun pc/agenda-highlight-drafts ()
-    "Paint a loud background across any DRAFT entry line in the agenda.
+(defun pc/agenda-highlight-drafts ()
+  "Paint a loud background across any DRAFT entry line in the agenda.
 
 Uses `add-face-text-property' rather than `put-text-property' so this
 background layers on top of whatever's already there (e.g. the boxed
 todo-keyword face) instead of replacing it outright -- otherwise the
 DRAFT keyword loses its box and looks like plain text."
-    (save-excursion
-      (goto-char (point-min))
-      (while (not (eobp))
-        (let* ((line-end (line-end-position))
-               (line-text (buffer-substring (point) line-end)))
-          (when (equal (org-find-text-property-in-string 'todo-state line-text) "DRAFT")
-            (add-face-text-property (line-beginning-position) (1+ line-end)
-                                     'pc/agenda-draft-face)))
-        (forward-line 1))))
+  (save-excursion
+    (goto-char (point-min))
+    (while (not (eobp))
+      (let* ((line-end (line-end-position))
+             (line-text (buffer-substring (point) line-end)))
+        (when (equal (org-find-text-property-in-string 'todo-state line-text) "DRAFT")
+          (add-face-text-property (line-beginning-position) (1+ line-end)
+                                  'pc/agenda-draft-face)))
+      (forward-line 1))))
 
-  (add-hook 'org-agenda-finalize-hook #'pc/agenda-highlight-drafts)
+(add-hook 'org-agenda-finalize-hook #'pc/agenda-highlight-drafts)
 
-  (add-to-list 'org-capture-templates
-               '("j"
-                 "Journal"
-                 entry
-                 (file+olp+datetree pc/current-journal-file)
-                 "* %?\n:PROPERTIES:\n:CREATED: %U\n:END:\n%a\n"))
+(add-to-list 'org-capture-templates
+             '("j"
+               "Journal"
+               entry
+               (file+olp+datetree pc/current-journal-file)
+               "* %?\n:PROPERTIES:\n:CREATED: %U\n:END:\n%a\n"))
 
-  (add-to-list 'org-capture-templates
-               '("t"
-                 "Task"
-                 entry
-                 (file "tasks.org")
-                 "* TODO %?\n:PROPERTIES:\n:CREATED: %U\n:END:\n%a\n"
-                 :prepend t))
+(add-to-list 'org-capture-templates
+             '("t"
+               "Task"
+               entry
+               (file "tasks.org")
+               "* TODO %?\n:PROPERTIES:\n:CREATED: %U\n:END:\n%a\n"
+               :prepend t))
 
-  (add-to-list 'org-capture-templates
-               '("d"
-                 "Draft"
-                 entry
-                 (file "Inbox.org")
-                 "* DRAFT %U\n:PROPERTIES:\n:CREATED: %U\n:END:\n%?\n%a\n"
-                 :prepend t))
+(add-to-list 'org-capture-templates
+             '("d"
+               "Draft"
+               entry
+               (file "Inbox.org")
+               "* DRAFT %U\n:PROPERTIES:\n:CREATED: %U\n:END:\n%?\n%a\n"
+               :prepend t))
 
-  (defun pc/org-copy-entry ()
-    "Copy the current entry (subtree, properties stripped) to the kill ring."
-    (interactive)
-    (let ((text (pc/strip-property-drawer
-                 (buffer-substring-no-properties
-                  (save-excursion (org-back-to-heading t) (point))
-                  (save-excursion (org-end-of-subtree t t) (point))))))
-      (kill-new text)
-      (message "Copied entry to kill ring")))
+(defun pc/org-copy-entry ()
+  "Copy the current entry (subtree, properties stripped) to the kill ring."
+  (interactive)
+  (let ((text (pc/strip-property-drawer
+               (buffer-substring-no-properties
+                (save-excursion (org-back-to-heading t) (point))
+                (save-excursion (org-end-of-subtree t t) (point))))))
+    (kill-new text)
+    (message "Copied entry to kill ring")))
 
-  (defun pc/org-refile-subtree-to-tasks ()
-    "Refile the current subtree to the top of tasks.org -- a flat
+(defun pc/org-refile-subtree-to-tasks ()
+  "Refile the current subtree to the top of tasks.org -- a flat
 file, no heading structure (see the \"t\" capture template), so this
 just pastes it in at level 1."
-    (interactive)
-    (let ((tasks-buf (find-file-noselect (expand-file-name "tasks.org" org-directory))))
-      (org-cut-subtree)
-      ;; Set the continuation position when this function is called from org-map-entries
-      (setq org-map-continue-from (point))
-      (save-mark-and-excursion
-        (set-buffer tasks-buf)
-        (goto-char (point-min))
-        (org-paste-subtree 1)
-        (save-buffer))))
+  (interactive)
+  (let ((tasks-buf (find-file-noselect (expand-file-name "tasks.org" org-directory))))
+    (org-cut-subtree)
+    ;; Set the continuation position when this function is called from org-map-entries
+    (setq org-map-continue-from (point))
+    (save-mark-and-excursion
+      (set-buffer tasks-buf)
+      (goto-char (point-min))
+      (org-paste-subtree 1)
+      (save-buffer))))
 
-  (defun pc/heading-is-bare-timestamp-p ()
-    "Return non-nil if the heading at point is just a capture
+(defun pc/heading-is-bare-timestamp-p ()
+  "Return non-nil if the heading at point is just a capture
 timestamp (see the \"d\" capture template) -- i.e. a placeholder
 that's safe to overwrite via
 `pc/promote-first-body-line-to-heading', not a real, deliberately
 typed or auto-filled title (journal/task capture titles, protocol
 capture link descriptions, ...)."
-    (string-match-p "\\`\\[[0-9]\\{4\\}-[0-9]\\{2\\}-[0-9]\\{2\\}"
-                     (org-get-heading t t t t)))
+  (string-match-p "\\`\\[[0-9]\\{4\\}-[0-9]\\{2\\}-[0-9]\\{2\\}"
+                  (org-get-heading t t t t)))
 
-  (defun pc/promote-first-body-line-to-heading ()
-    "If the heading at point is just a bare capture timestamp, move
+(defun pc/promote-first-body-line-to-heading ()
+  "If the heading at point is just a bare capture timestamp, move
 the first line of the body into the heading and delete that line
 from the body -- mirroring org-drafts'
 `org-drafts-default-body-function' (move first line of body to the
 title on state change). A no-op otherwise, so this is safe to call
 unconditionally before dispatching any entry, not just ones from the
 \"d\" capture template."
-    (when (pc/heading-is-bare-timestamp-p)
-      (save-excursion
-        (org-back-to-heading t)
-        (org-end-of-meta-data t)
-        (let* ((body-start (point))
-               (line-end (line-end-position))
-               (first-line (string-trim (buffer-substring-no-properties body-start line-end))))
-          (when (org-string-nw-p first-line)
-            (delete-region body-start (min (1+ line-end) (point-max)))
-            (org-edit-headline first-line))))))
+  (when (pc/heading-is-bare-timestamp-p)
+    (save-excursion
+      (org-back-to-heading t)
+      (org-end-of-meta-data t)
+      (let* ((body-start (point))
+             (line-end (line-end-position))
+             (first-line (string-trim (buffer-substring-no-properties body-start line-end))))
+        (when (org-string-nw-p first-line)
+          (delete-region body-start (min (1+ line-end) (point-max)))
+          (org-edit-headline first-line))))))
 
-  (defun pc/promote-captured-draft ()
-    "After any capture finalizes, run `pc/promote-first-body-line-to-heading'
+(defun pc/promote-captured-draft ()
+  "After any capture finalizes, run `pc/promote-first-body-line-to-heading'
 on the just-captured entry -- a no-op unless it's still a bare
 capture timestamp."
-    (when org-capture-last-stored-marker
-      (org-with-point-at org-capture-last-stored-marker
-        (pc/promote-first-body-line-to-heading)
-        (save-buffer))))
+  (when org-capture-last-stored-marker
+    (org-with-point-at org-capture-last-stored-marker
+      (pc/promote-first-body-line-to-heading)
+      (save-buffer))))
 
-  (add-hook 'org-capture-after-finalize-hook #'pc/promote-captured-draft)
+(add-hook 'org-capture-after-finalize-hook #'pc/promote-captured-draft)
 
-  (defun pc/dispatch-todo ()
-    "Mark the entry TODO and refile it to tasks.org."
-    (interactive)
-    (org-todo "TODO")
-    (pc/org-refile-subtree-to-tasks))
+(defun pc/dispatch-todo ()
+  "Mark the entry TODO and refile it to tasks.org."
+  (interactive)
+  (org-todo "TODO")
+  (pc/org-refile-subtree-to-tasks))
 
-  (defun pc/dispatch-kill ()
-    "Mark the entry KILL and refile it to tasks.org."
-    (interactive)
-    (org-todo "KILL")
-    (pc/org-refile-subtree-to-tasks))
+(defun pc/dispatch-kill ()
+  "Mark the entry KILL and refile it to tasks.org."
+  (interactive)
+  (org-todo "KILL")
+  (pc/org-refile-subtree-to-tasks))
 
-  ;; transient used to load incidentally via magit-todos' old eager
+;; transient used to load incidentally via magit-todos' old eager
 ;; startup load; now that magit-todos is properly deferred, this needs
 ;; to be explicit. transient itself is small/built into Emacs 28+, so
 ;; this is cheap.
 (require 'transient)
 
 (transient-define-prefix pc/dispatch-entry ()
-    "Dispatch the current entry to its next state."
-    ["Dispatch entry"
-     ("t" "TODO" pc/dispatch-todo)
-     ("j" "Journal (nothing to do)" pc/org-refile-subtree-to-journal)
-     ("k" "KILL" pc/dispatch-kill)
-     ("w" "Refile" org-refile)
-     ("c" "Copy to clipboard" pc/org-copy-entry)])
+  "Dispatch the current entry to its next state."
+  ["Dispatch entry"
+   ("t" "TODO" pc/dispatch-todo)
+   ("j" "Journal (nothing to do)" pc/org-refile-subtree-to-journal)
+   ("k" "KILL" pc/dispatch-kill)
+   ("w" "Refile" org-refile)
+   ("c" "Copy to clipboard" pc/org-copy-entry)])
 
-  (map! :map org-mode-map "C-c d" #'pc/dispatch-entry)
+(map! :map org-mode-map "C-c d" #'pc/dispatch-entry)
 
 (defun pc/show-agenda ()
   "Raise the journal frame and show today's agenda."
@@ -665,128 +665,128 @@ global-shortcut commands above."
     (select-frame frame)
     (select-frame-set-input-focus (selected-frame))))
 
-  (defun pc/work-today ()
-    "Create a journal entry with today's work tasks"
-    (interactive)
-    (let* ((date (format-time-string "%Y-%m-%d"))
-           (title "Notes for Today")
-           (org-last-tags-completion-table
-            (org-global-tags-completion-table
-             (org-agenda-files)))
-           (tags
-            (org-completing-read "Tags:" #'org-tags-completion-function))
-           (headlines (org-ql-query
-                        :select '(org-get-heading t t t t)
-                        :from (org-agenda-files)
-                        :where `(and (clocked :on ,date) (tags tags)))))
+(defun pc/work-today ()
+  "Create a journal entry with today's work tasks"
+  (interactive)
+  (let* ((date (format-time-string "%Y-%m-%d"))
+         (title "Notes for Today")
+         (org-last-tags-completion-table
+          (org-global-tags-completion-table
+           (org-agenda-files)))
+         (tags
+          (org-completing-read "Tags:" #'org-tags-completion-function))
+         (headlines (org-ql-query
+                      :select '(org-get-heading t t t t)
+                      :from (org-agenda-files)
+                      :where `(and (clocked :on ,date) (tags tags)))))
 
-      ;; Exit early if no matching headlines
-      (when (not headlines)
-        (user-error "No matching headlines"))
+    ;; Exit early if no matching headlines
+    (when (not headlines)
+      (user-error "No matching headlines"))
 
-      (when (org-clocking-p)
-        (org-clock-out))
-      (pc/goto-today-journal)
-      (end-of-buffer)
-      (org-insert-heading-after-current)
-      (insert title)
-      (org-set-tags tags)
-      (end-of-buffer)
-      (mapc (lambda (item) (insert (format "- %s\n" (org-no-properties item)))) headlines)))
+    (when (org-clocking-p)
+      (org-clock-out))
+    (pc/goto-today-journal)
+    (end-of-buffer)
+    (org-insert-heading-after-current)
+    (insert title)
+    (org-set-tags tags)
+    (end-of-buffer)
+    (mapc (lambda (item) (insert (format "- %s\n" (org-no-properties item)))) headlines)))
 
-  (defun pc/entries-created-today-count ()
-    "Return the number of entries across `org-agenda-files' with a
+(defun pc/entries-created-today-count ()
+  "Return the number of entries across `org-agenda-files' with a
 :CREATED: property dated today."
-    (let ((today (format-time-string "%Y-%m-%d"))
-          (count 0))
-      (org-map-entries
-       (lambda ()
-         (let ((created (org-entry-get nil "CREATED")))
-           (when (and created (string-match-p (regexp-quote today) created))
-             (setq count (1+ count)))))
-       nil 'agenda)
-      count))
+  (let ((today (format-time-string "%Y-%m-%d"))
+        (count 0))
+    (org-map-entries
+     (lambda ()
+       (let ((created (org-entry-get nil "CREATED")))
+         (when (and created (string-match-p (regexp-quote today) created))
+           (setq count (1+ count)))))
+     nil 'agenda)
+    count))
 
-  (use-package! org-ql
-    :defer t
-    :config
-    (org-ql-defpred created-today ()
-      "Return non-nil if entry's :CREATED: property is dated today.
+(use-package! org-ql
+  :defer t
+  :config
+  (org-ql-defpred created-today ()
+                  "Return non-nil if entry's :CREATED: property is dated today.
 Unlike the built-in `ts-inactive' predicate, this only looks at
 :CREATED:, so it won't also match entries with some other inactive
 timestamp today (e.g. a habit's completion logged in :LOGBOOK:)."
-      :body
-      (let ((created (org-entry-get (point) "CREATED")))
-        (and created (string-match-p (regexp-quote (format-time-string "%Y-%m-%d")) created)))))
+                  :body
+                  (let ((created (org-entry-get (point) "CREATED")))
+                    (and created (string-match-p (regexp-quote (format-time-string "%Y-%m-%d")) created)))))
 
-  (defun pc/agenda-created-today ()
-    "Show entries across `org-agenda-files' with a :CREATED: property
+(defun pc/agenda-created-today ()
+  "Show entries across `org-agenda-files' with a :CREATED: property
 dated today -- the same entries counted by
 `pc/entries-created-today-count'."
-    (interactive)
-    (org-ql-search (org-agenda-files)
-      '(created-today)
-      :title "Created today"))
+  (interactive)
+  (org-ql-search (org-agenda-files)
+    '(created-today)
+    :title "Created today"))
 
-  (defun pc/current-task-to-status ()
-    (interactive)
-    (if (fboundp 'org-clocking-p)
-        (if (org-clocking-p)
-            (call-process "dconf" nil nil nil "write"
-                          "/org/gnome/shell/extensions/simple-message/message"
-                          (concat "'" (org-clock-get-clock-string) "'"))
-          (let ((count (pc/entries-created-today-count)))
-            (call-process "dconf" nil nil nil "write"
-                          "/org/gnome/shell/extensions/simple-message/message"
-                          (format "'%d %s created today'"
-                                  count (if (= count 1) "entry" "entries")))))))
-  (run-with-timer 30 60 #'pc/current-task-to-status)
-  (add-hook 'org-clock-in-hook #'pc/current-task-to-status)
-  (add-hook 'org-clock-out-hook #'pc/current-task-to-status)
-  (add-hook 'org-clock-cancel-hook #'pc/current-task-to-status)
-  (add-hook 'org-clock-goto-hook #'pc/current-task-to-status)
+(defun pc/current-task-to-status ()
+  (interactive)
+  (if (fboundp 'org-clocking-p)
+      (if (org-clocking-p)
+          (call-process "dconf" nil nil nil "write"
+                        "/org/gnome/shell/extensions/simple-message/message"
+                        (concat "'" (org-clock-get-clock-string) "'"))
+        (let ((count (pc/entries-created-today-count)))
+          (call-process "dconf" nil nil nil "write"
+                        "/org/gnome/shell/extensions/simple-message/message"
+                        (format "'%d %s created today'"
+                                count (if (= count 1) "entry" "entries")))))))
+(run-with-timer 30 60 #'pc/current-task-to-status)
+(add-hook 'org-clock-in-hook #'pc/current-task-to-status)
+(add-hook 'org-clock-out-hook #'pc/current-task-to-status)
+(add-hook 'org-clock-cancel-hook #'pc/current-task-to-status)
+(add-hook 'org-clock-goto-hook #'pc/current-task-to-status)
 
 (use-package! zulip-helpers
   :defer t)
 
-  (defun pc/zulip-to-org (begin end)
-    (interactive "r")
-    (when (use-region-p)
-      (shell-command-on-region begin end "pandoc -r markdown -w org" t t)))
+(defun pc/zulip-to-org (begin end)
+  (interactive "r")
+  (when (use-region-p)
+    (shell-command-on-region begin end "pandoc -r markdown -w org" t t)))
 
-  (require 'org-protocol)
+(require 'org-protocol)
 
-  (add-to-list
-     'org-capture-templates
-     '("p"
-       "Protocol"
-       entry
-       (file "Inbox.org")
-       "* DRAFT %:description\n:PROPERTIES:\n:CREATED: %U\n:END:\n\n%:link\n\n#+begin_quote\n%i\n#+end_quote\n"
-       :prepend t))
+(add-to-list
+ 'org-capture-templates
+ '("p"
+   "Protocol"
+   entry
+   (file "Inbox.org")
+   "* DRAFT %:description\n:PROPERTIES:\n:CREATED: %U\n:END:\n\n%:link\n\n#+begin_quote\n%i\n#+end_quote\n"
+   :prepend t))
 
-  (require 'org-tempo)
+(require 'org-tempo)
 
-  (defun pc/voice-note-created-timestamp (recording-name)
-    "Return an inactive Org timestamp string for RECORDING-NAME's
+(defun pc/voice-note-created-timestamp (recording-name)
+  "Return an inactive Org timestamp string for RECORDING-NAME's
 embedded capture time (e.g. \"20261123_093855\", the voice-recorder
 app's filename), or the current time if it doesn't match that
 pattern."
-    (if (string-match "\\([0-9]\\{8\\}\\)_\\([0-9]\\{6\\}\\)" recording-name)
-        (let* ((d (match-string 1 recording-name))
-               (tm (match-string 2 recording-name))
-               (time (encode-time
-                      (string-to-number (substring tm 4 6))
-                      (string-to-number (substring tm 2 4))
-                      (string-to-number (substring tm 0 2))
-                      (string-to-number (substring d 6 8))
-                      (string-to-number (substring d 4 6))
-                      (string-to-number (substring d 0 4)))))
-          (format-time-string (org-time-stamp-format :long :inactive) time))
-      (format-time-string (org-time-stamp-format :long :inactive))))
+  (if (string-match "\\([0-9]\\{8\\}\\)_\\([0-9]\\{6\\}\\)" recording-name)
+      (let* ((d (match-string 1 recording-name))
+             (tm (match-string 2 recording-name))
+             (time (encode-time
+                    (string-to-number (substring tm 4 6))
+                    (string-to-number (substring tm 2 4))
+                    (string-to-number (substring tm 0 2))
+                    (string-to-number (substring d 6 8))
+                    (string-to-number (substring d 4 6))
+                    (string-to-number (substring d 0 4)))))
+        (format-time-string (org-time-stamp-format :long :inactive) time))
+    (format-time-string (org-time-stamp-format :long :inactive))))
 
-  (defun pc/file-voice-transcript-as-draft (txt-file created &optional audio-file)
-    "Insert TXT-FILE's contents as a new level-1 DRAFT entry at the top
+(defun pc/file-voice-transcript-as-draft (txt-file created &optional audio-file)
+  "Insert TXT-FILE's contents as a new level-1 DRAFT entry at the top
 of Inbox.org -- same shape as the \"d\" capture template. The
 transcript's first line becomes the heading and the rest becomes the
 body, mirroring org-drafts' `org-drafts-default-body-function' (move
@@ -796,38 +796,38 @@ is an inactive Org timestamp string for the entry's :CREATED:
 property. If AUDIO-FILE is given, a link to it goes on the first line
 of the body, so the recording can be replayed when the transcript
 isn't clear."
-    (let* ((text (string-trim (with-temp-buffer
-                                 (insert-file-contents txt-file)
-                                 (buffer-string))))
-           (nl (string-match "\n" text))
-           (title (string-trim (if nl (substring text 0 nl) text)))
-           (body (if nl (string-trim (substring text (1+ nl))) ""))
-           (audio (if audio-file
-                      (format "Audio: [[file:%s][%s]]\n"
-                              (abbreviate-file-name audio-file)
-                              (file-name-nondirectory audio-file))
-                    ""))
-           (entry (format "* DRAFT %s\n:PROPERTIES:\n:CREATED: %s\n:END:\n%s%s\n"
-                           title created audio body)))
-      (with-current-buffer (find-file-noselect (expand-file-name "Inbox.org" org-directory))
-        (goto-char (point-min))
-        (org-paste-subtree 1 entry)
-        (save-buffer))))
+  (let* ((text (string-trim (with-temp-buffer
+                              (insert-file-contents txt-file)
+                              (buffer-string))))
+         (nl (string-match "\n" text))
+         (title (string-trim (if nl (substring text 0 nl) text)))
+         (body (if nl (string-trim (substring text (1+ nl))) ""))
+         (audio (if audio-file
+                    (format "Audio: [[file:%s][%s]]\n"
+                            (abbreviate-file-name audio-file)
+                            (file-name-nondirectory audio-file))
+                  ""))
+         (entry (format "* DRAFT %s\n:PROPERTIES:\n:CREATED: %s\n:END:\n%s%s\n"
+                        title created audio body)))
+    (with-current-buffer (find-file-noselect (expand-file-name "Inbox.org" org-directory))
+      (goto-char (point-min))
+      (org-paste-subtree 1 entry)
+      (save-buffer))))
 
-  (defun pc/capture-voice-note (txt-file recording-name &optional audio-file)
-    "Entry point for process-voice-notes.sh (via emacsclient): file
+(defun pc/capture-voice-note (txt-file recording-name &optional audio-file)
+  "Entry point for process-voice-notes.sh (via emacsclient): file
 TXT-FILE's transcript into Inbox.org as a DRAFT, dated from
 RECORDING-NAME's embedded timestamp and linking to AUDIO-FILE (the
 path the recording will have once processed) when given."
-    (pc/file-voice-transcript-as-draft
-     txt-file (pc/voice-note-created-timestamp recording-name) audio-file))
+  (pc/file-voice-transcript-as-draft
+   txt-file (pc/voice-note-created-timestamp recording-name) audio-file))
 
-  (setq org-babel-load-languages '((emacs-lisp . t)
-                                   (python . t)
-                                   (sh . t)))
+(setq org-babel-load-languages '((emacs-lisp . t)
+                                 (python . t)
+                                 (sh . t)))
 
-  (require 'ob-emacs-lisp)
-  (require 'ob-python)
+(require 'ob-emacs-lisp)
+(require 'ob-python)
 
 ;; ox-reveal registers itself as an export backend when loaded, which
 ;; is what makes "R" (Reveal.js) show up in the C-c C-e dispatcher --
@@ -850,9 +850,9 @@ path the recording will have once processed) when given."
 (after! ox
   (require 'ox-gist))
 
-  (use-package! markdown-mode :defer t)
+(use-package! markdown-mode :defer t)
 
-  (use-package! markdown-toc :defer t)
+(use-package! markdown-toc :defer t)
 
 ;; Same reasoning as ox-reveal: registers an export backend on load,
 ;; so needs an explicit trigger to appear in the C-c C-e dispatcher
@@ -975,7 +975,7 @@ EXPORT_FILE_NAME tag. If a region is selected, replace it with the link."
                            (when (re-search-forward
                                   (format "^[ \t]*:PERSON:[ \t]+%s[ \t]*$"
                                           (regexp-quote key))
-                                          nil t)
+                                  nil t)
                              (org-back-to-heading t)
                              (point-marker)))))))
 
@@ -1071,6 +1071,33 @@ The link's text is the active region, which it replaces, or asked for."
                  (read-string "Text: " (car (split-string choice))))))
     (insert (format "[[person:%s][%s]]" key desc))))
 
+(defun pc/person-at-point ()
+  "Return the PERSON key at point: of a person: link, or of the heading."
+  (let ((context (org-element-context)))
+    (if (and (eq (org-element-type context) 'link)
+             (equal (org-element-property :type context) "person"))
+        (org-element-property :path context)
+      (org-entry-get nil "PERSON"))))
+
+(defun pc/person-backlinks (key)
+  "Show the entries in `org-directory' that link to the person with KEY."
+  (interactive
+   (list (or (and (derived-mode-p 'org-mode) (pc/person-at-point))
+             (let* ((candidates
+                     (cl-loop for (name . marker) in (pc/person-candidates)
+                              for key = (org-entry-get marker "PERSON")
+                              when key collect (cons name key)))
+                    (choice (completing-read "Person: " candidates nil t)))
+               (cdr (assoc choice candidates))))))
+  (let* ((link (format "[[person:%s]" key))
+         (files (process-lines-ignore-status
+                 "rg" "--files-with-matches" "--fixed-strings" "--glob" "*.org"
+                 link (expand-file-name org-directory))))
+    (if (not files)
+        (message "No links to %s" key)
+      (org-ql-search files `(regexp ,(regexp-quote link))
+        :title (format "Links to %s" key)))))
+
 (defun pc/export-blog-posts ()
   "Org-export blog-posts.org into the blog repo's content-org/all-posts.org.
 The blog repo's location is read from blog-posts.org's own
@@ -1119,7 +1146,7 @@ weekly posts themselves (and drafts thereof), so scanning them here
 would fold earlier weekly posts, or the in-progress one, back into
 themselves."
   (let ((blog-files (mapcar (lambda (f) (expand-file-name f org-directory))
-                             '("blog-posts.org" "draft-blog-posts.org")))
+                            '("blog-posts.org" "draft-blog-posts.org")))
         entries)
     (org-map-entries
      (lambda ()
@@ -1195,7 +1222,7 @@ alongside the week's collected entries. nil when nothing's tagged
       (concat "* Habits\n"
               (mapconcat
                (lambda (c) (format "- %s: %d time%s" (car c) (cdr c)
-                                    (if (= (cdr c) 1) "" "s")))
+                                   (if (= (cdr c) 1) "" "s")))
                counts "\n")
               "\n"))))
 
@@ -1206,11 +1233,11 @@ values) -- ISO 8601 assigns a week's number/year by its Thursday.
 Falls back to the midpoint of the range if it doesn't contain one."
   (require 'cal-iso)
   (let* ((thursday (or (cl-loop for d from start-day to end-day
-                                 when (= (calendar-day-of-week
-                                          (calendar-gregorian-from-absolute d))
-                                         4)
-                                 return d)
-                        (/ (+ start-day end-day) 2)))
+                                when (= (calendar-day-of-week
+                                         (calendar-gregorian-from-absolute d))
+                                        4)
+                                return d)
+                       (/ (+ start-day end-day) 2)))
          (iso (calendar-iso-from-absolute thursday)))
     (format "Weekly #%d (%d)" (nth 0 iso) (nth 2 iso))))
 
@@ -1237,13 +1264,13 @@ confirming."
    (let* ((tag (let ((org-last-tags-completion-table
                       (org-global-tags-completion-table (org-agenda-files))))
                  (completing-read "Use entries tagged with: "
-                                   org-last-tags-completion-table
-                                   nil t nil nil "weekly")))
+                                  org-last-tags-completion-table
+                                  nil t nil nil "weekly")))
           (start (org-read-date nil t nil "Start date"
-                                 (time-subtract (current-time) (days-to-time 7))))
+                                (time-subtract (current-time) (days-to-time 7))))
           (end (org-read-date nil t nil "End date"))
           (title (read-string "Title: "
-                               (pc/iso-week-title (time-to-days start) (time-to-days end)))))
+                              (pc/iso-week-title (time-to-days start) (time-to-days end)))))
      (list tag title start end)))
   (let* ((start-day (time-to-days start))
          (end-day (time-to-days end))
@@ -1310,10 +1337,10 @@ property directly instead, so `g' re-applies the same filtering."
    (let* ((tag (let ((org-last-tags-completion-table
                       (org-global-tags-completion-table (org-agenda-files))))
                  (completing-read "Entries not tagged: "
-                                   org-last-tags-completion-table
-                                   nil t nil nil "weekly")))
+                                  org-last-tags-completion-table
+                                  nil t nil nil "weekly")))
           (start (org-read-date nil t nil "Start date"
-                                 (time-subtract (current-time) (days-to-time 7))))
+                                (time-subtract (current-time) (days-to-time 7))))
           (end (org-read-date nil t nil "End date")))
      (list tag start end)))
   (let* ((start-day (time-to-days start))
@@ -1474,55 +1501,55 @@ keyword is stripped first -- journal entries are notes, not tasks."
           (widen)
           (save-buffer))))))
 
-  (defun pc/org-refile-inbox ()
-    (interactive)
-    (require 'dash)
-    (require 's)
-    (org-map-entries
-     #'pc/org-refile-subtree-to-journal
-     nil
-     (-filter (lambda (x) (or (s-contains? "Inbox.org" x)
-                               (s-contains? "Mobile.org" x)))
-              (org-agenda-files))))
+(defun pc/org-refile-inbox ()
+  (interactive)
+  (require 'dash)
+  (require 's)
+  (org-map-entries
+   #'pc/org-refile-subtree-to-journal
+   nil
+   (-filter (lambda (x) (or (s-contains? "Inbox.org" x)
+                            (s-contains? "Mobile.org" x)))
+            (org-agenda-files))))
 
-  (defun pc/org-todo-keywords-for-orgzly ()
-    "Return the first `org-todo-keywords' sequence as an Orgzly-style
+(defun pc/org-todo-keywords-for-orgzly ()
+  "Return the first `org-todo-keywords' sequence as an Orgzly-style
 \"pref_key_states\" string: keywords space-separated, fast-select
 \"(letter)\" suffixes stripped, \"|\" kept as the not-done/done divider."
-    (mapconcat (lambda (kw) (replace-regexp-in-string "(.*)" "" kw))
-               (cdar org-todo-keywords)
-               " "))
+  (mapconcat (lambda (kw) (replace-regexp-in-string "(.*)" "" kw))
+             (cdar org-todo-keywords)
+             " "))
 
-  (defun pc/update-orgzly-settings (&optional new-note-state)
-    "Update pref_key_states and pref_key_new_note_state in
+(defun pc/update-orgzly-settings (&optional new-note-state)
+  "Update pref_key_states and pref_key_new_note_state in
 orgzly-settings.org to match the current `org-todo-keywords', instead
 of letting Orgzly's own copy silently drift out of sync. Everything
 else in the settings JSON is left untouched. NEW-NOTE-STATE (default
 \"DRAFT\") becomes Orgzly's default state for notes created in the app."
-    (interactive
-     (list (read-string "Default state for new Orgzly notes: " nil nil "DRAFT")))
-    (let* ((file (expand-file-name "orgzly-settings.org" org-directory))
-           (states (pc/org-todo-keywords-for-orgzly))
-           (new-note-state (or new-note-state "DRAFT")))
-      (with-current-buffer (find-file-noselect file)
-        (save-excursion
-          (goto-char (point-min))
-          (unless (re-search-forward "^{\"settings\":" nil t)
-            (user-error "No settings JSON found in %s" file))
-          (goto-char (match-beginning 0))
-          (let* ((json-start (point))
-                 (json-end (line-end-position))
-                 (data (json-parse-string
-                        (buffer-substring-no-properties json-start json-end))))
-            (puthash "pref_key_states" states (gethash "settings" data))
-            (puthash "pref_key_new_note_state" new-note-state (gethash "settings" data))
-            (delete-region json-start json-end)
-            (goto-char json-start)
-            (insert (json-serialize data))
-            (json-pretty-print json-start (point))))
-        (save-buffer))
-      (message "Updated Orgzly settings: states=\"%s\", new-note-state=\"%s\""
-               states new-note-state)))
+  (interactive
+   (list (read-string "Default state for new Orgzly notes: " nil nil "DRAFT")))
+  (let* ((file (expand-file-name "orgzly-settings.org" org-directory))
+         (states (pc/org-todo-keywords-for-orgzly))
+         (new-note-state (or new-note-state "DRAFT")))
+    (with-current-buffer (find-file-noselect file)
+      (save-excursion
+        (goto-char (point-min))
+        (unless (re-search-forward "^{\"settings\":" nil t)
+          (user-error "No settings JSON found in %s" file))
+        (goto-char (match-beginning 0))
+        (let* ((json-start (point))
+               (json-end (line-end-position))
+               (data (json-parse-string
+                      (buffer-substring-no-properties json-start json-end))))
+          (puthash "pref_key_states" states (gethash "settings" data))
+          (puthash "pref_key_new_note_state" new-note-state (gethash "settings" data))
+          (delete-region json-start json-end)
+          (goto-char json-start)
+          (insert (json-serialize data))
+          (json-pretty-print json-start (point))))
+      (save-buffer))
+    (message "Updated Orgzly settings: states=\"%s\", new-note-state=\"%s\""
+             states new-note-state)))
 
 (require 'org-crypt)
 
@@ -1672,9 +1699,9 @@ Warn, rather than skip silently, when the backup can't happen."
              org-novelist-unlink-from-story
              org-novelist-toggle-automatic-referencing)
   :custom
-    (org-novelist-author "Puneeth Chaganti")  ; The default author name to use when exporting a story. Each story can also override this setting
-    (org-novelist-author-email "punchagan@muse-amuse.in")  ; The default author contact email to use when exporting a story. Each story can also override this setting
-    (org-novelist-automatic-referencing-p nil)  ; Set this variable to 't' if you want Org Novelist to always keep note links up to date. This may slow down some systems when operating on complex stories. It defaults to 'nil' when not set
+  (org-novelist-author "Puneeth Chaganti")  ; The default author name to use when exporting a story. Each story can also override this setting
+  (org-novelist-author-email "punchagan@muse-amuse.in")  ; The default author contact email to use when exporting a story. Each story can also override this setting
+  (org-novelist-automatic-referencing-p nil)  ; Set this variable to 't' if you want Org Novelist to always keep note links up to date. This may slow down some systems when operating on complex stories. It defaults to 'nil' when not set
   :bind (("C-c n n s" . org-novelist-new-story))
   :config
   (map! :map org-novelist-mode-map

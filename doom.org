@@ -1829,6 +1829,42 @@ The link's text is the active region, which it replaces, or asked for."
     (insert (format "[[person:%s][%s]]" key desc))))
 #+end_src
 
+**** Backlinks to people
+
+~pc/person-backlinks~ lists the entries that link to a person: the one linked
+at point, the one whose heading point is in, or one asked for. ripgrep finds
+the files that mention them, and org-ql shows the entries in those files, so
+only those files are opened.
+
+#+begin_src emacs-lisp
+(defun pc/person-at-point ()
+  "Return the PERSON key at point: of a person: link, or of the heading."
+  (let ((context (org-element-context)))
+    (if (and (eq (org-element-type context) 'link)
+             (equal (org-element-property :type context) "person"))
+        (org-element-property :path context)
+      (org-entry-get nil "PERSON"))))
+
+(defun pc/person-backlinks (key)
+  "Show the entries in `org-directory' that link to the person with KEY."
+  (interactive
+   (list (or (and (derived-mode-p 'org-mode) (pc/person-at-point))
+             (let* ((candidates
+                     (cl-loop for (name . marker) in (pc/person-candidates)
+                              for key = (org-entry-get marker "PERSON")
+                              when key collect (cons name key)))
+                    (choice (completing-read "Person: " candidates nil t)))
+               (cdr (assoc choice candidates))))))
+  (let* ((link (format "[[person:%s]" key))
+         (files (process-lines-ignore-status
+                 "rg" "--files-with-matches" "--fixed-strings" "--glob" "*.org"
+                 link (expand-file-name org-directory))))
+    (if (not files)
+        (message "No links to %s" key)
+      (org-ql-search files `(regexp ,(regexp-quote link))
+        :title (format "Links to %s" key)))))
+#+end_src
+
 *** Export blog-posts.org to the blog repo
 
 ~content-org/all-posts.org~ in the blog repo is a stale, unused-by-the-build
