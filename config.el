@@ -988,13 +988,22 @@ EXPORT_FILE_NAME tag. If a region is selected, replace it with the link."
     (goto-char marker)
     (org-fold-show-context)))
 
-(defun pc/person-link-export (key desc backend _)
+(defun pc/person-link-export (key desc backend info)
   "Export a person: link as a link to their PUBLIC URL, or as plain text.
-An unknown KEY is an error, so that a typo doesn't quietly drop a link."
+Only the first link to a person in an export becomes a link; later ones
+are plain text.  An unknown KEY is an error, so that a typo doesn't
+quietly drop a link."
   (let* ((marker (or (pc/person-find key)
                      (error "person: link to unknown PERSON %s" key)))
-         (url (org-entry-get marker "PUBLIC"))
+         (linked (or (plist-get info :pc-linked-people)
+                     (let ((table (make-hash-table :test #'equal)))
+                       (plist-put info :pc-linked-people table)
+                       table)))
+         (url (and (not (gethash key linked))
+                   (org-entry-get marker "PUBLIC")))
          (desc (or desc (org-with-point-at marker (org-get-heading t t t t)))))
+    (when url
+      (puthash key t linked))
     (cond
      ((not url) desc)
      ((org-export-derived-backend-p backend 'md) (format "[%s](%s)" desc url))
