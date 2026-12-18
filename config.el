@@ -1098,6 +1098,63 @@ The link's text is the active region, which it replaces, or asked for."
       (org-ql-search files `(regexp ,(regexp-quote link))
         :title (format "Links to %s" key)))))
 
+(defun pc/person-names (marker)
+  "Return the names the person at MARKER goes by: name, first name, aliases."
+  (let ((name (org-with-point-at marker (org-get-heading t t t t))))
+    (delete-dups
+     (seq-remove #'string-empty-p
+                 (append (list name (car (split-string name)))
+                         (mapcar #'string-trim
+                                 (split-string
+                                  (or (org-entry-get marker "ALIASES") "")
+                                  ",")))))))
+
+(defun pc/person-link-mentions (marker files)
+  "Ask to turn each mention of the person at MARKER in FILES into a link."
+  (interactive
+   (list (let ((key (and (derived-mode-p 'org-mode) (pc/person-at-point))))
+           (or (and key (pc/person-find key))
+               (let ((candidates (pc/person-candidates)))
+                 (cdr (assoc (completing-read "Person: " candidates nil t)
+                             candidates)))))
+         (if current-prefix-arg
+             (completing-read-multiple
+              "Files: " (directory-files org-directory nil "\\.org\\'"))
+           '("blog-posts.org" "draft-blog-posts.org"))))
+  (let* ((key (pc/person-key marker))
+         (regexp (concat "\\b" (regexp-opt (pc/person-names marker)) "\\b"))
+         (case-fold-search t)
+         (linked 0))
+    (catch 'quit
+      (dolist (file files)
+        (with-current-buffer (find-file-noselect
+                              (expand-file-name file org-directory))
+          (save-excursion
+            (goto-char (point-min))
+            (while (re-search-forward regexp nil t)
+              (let ((start (match-beginning 0))
+                    (end (match-end 0)))
+                (unless (save-excursion
+                          (goto-char start)
+                          (eq (org-element-type (org-element-context)) 'link))
+                  (let ((overlay (make-overlay start end)))
+                    (overlay-put overlay 'face 'query-replace)
+                    (pop-to-buffer-same-window (current-buffer))
+                    (org-fold-show-context)
+                    (recenter)
+                    (pcase (unwind-protect
+                               (read-char-choice
+                                (format "Link to %s? (y, n, q) " key) '(?y ?n ?q))
+                             (delete-overlay overlay))
+                      (?y (let ((text (buffer-substring-no-properties start end)))
+                            (delete-region start end)
+                            (goto-char start)
+                            (insert (format "[[person:%s][%s]]" key text)))
+                          (cl-incf linked))
+                      (?q (throw 'quit nil)))))))))))
+    (message "Linked %d mentions of %s; save the buffers to keep them"
+             linked key)))
+
 (defun pc/export-blog-posts ()
   "Org-export blog-posts.org into the blog repo's content-org/all-posts.org.
 The blog repo's location is read from blog-posts.org's own
