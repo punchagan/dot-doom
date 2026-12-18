@@ -1003,6 +1003,74 @@ An unknown KEY is an error, so that a typo doesn't quietly drop a link."
      ((org-export-derived-backend-p backend 'org) (format "[[%s][%s]]" url desc))
      (t (format "%s (%s)" desc url)))))
 
+(defun pc/person-candidates ()
+  "Return an alist of (NAME . MARKER) for the headings in `pc/people-files'.
+Names that repeat get a number, so that each candidate is distinct."
+  (let ((seen (make-hash-table :test #'equal))
+        candidates)
+    (dolist (file pc/people-files)
+      (let ((path (expand-file-name file org-directory)))
+        (when (file-exists-p path)
+          (with-current-buffer (find-file-noselect path)
+            (org-with-wide-buffer
+             (org-map-entries
+              (lambda ()
+                (let* ((name (org-get-heading t t t t))
+                       (n (cl-incf (gethash name seen 0))))
+                  (push (cons (if (> n 1) (format "%s <%d>" name n) name)
+                              (point-marker))
+                        candidates)))))))))
+    (nreverse candidates)))
+
+(defun pc/person-slug (name)
+  "Make a PERSON key from NAME, like jane-doe."
+  (let ((slug (string-trim (replace-regexp-in-string
+                            "[^a-z0-9]+" "-" (downcase name))
+                           "-+" "-+")))
+    (if (string-empty-p slug) "person" slug)))
+
+(defun pc/person-key (marker)
+  "Return the PERSON key of the heading at MARKER, giving it one if needed."
+  (or (org-entry-get marker "PERSON")
+      (let* ((base (pc/person-slug
+                    (org-with-point-at marker (org-get-heading t t t t))))
+             (key base)
+             (n 1))
+        (while (pc/person-find key)
+          (setq key (format "%s-%d" base (cl-incf n))))
+        (org-entry-put marker "PERSON" key)
+        (with-current-buffer (marker-buffer marker) (save-buffer))
+        key)))
+
+(defun pc/person-new (name)
+  "Add NAME to people.org, and return a marker at the new heading."
+  (with-current-buffer (find-file-noselect
+                        (expand-file-name "people.org" org-directory))
+    (org-with-wide-buffer
+     (goto-char (point-max))
+     (unless (bolp) (insert "\n"))
+     (insert "* " name "\n")
+     (forward-line -1)
+     (point-marker))))
+
+(defun pc/insert-person ()
+  "Insert a person: link to someone in `pc/people-files'.
+The link's text is the active region, which it replaces, or asked for."
+  (interactive)
+  (let* ((candidates (pc/person-candidates))
+         (choice (completing-read "Person: " candidates))
+         (marker (or (cdr (assoc choice candidates))
+                     (and (y-or-n-p (format "Add %s to people.org? " choice))
+                          (pc/person-new choice))
+                     (user-error "No one picked")))
+         (key (pc/person-key marker))
+         (desc (if (use-region-p)
+                   (prog1 (buffer-substring-no-properties
+                           (region-beginning) (region-end))
+                     (delete-region (region-beginning) (region-end)))
+                 (read-string "Text: " (car (split-string choice))))))
+    (insert (format "[[person:%s][%s]]" key desc))))
+
 (defun pc/export-blog-posts ()
   "Org-export blog-posts.org into the blog repo's content-org/all-posts.org.
 The blog repo's location is read from blog-posts.org's own
