@@ -957,6 +957,52 @@ EXPORT_FILE_NAME tag. If a region is selected, replace it with the link."
             (delete-region (region-beginning) (region-end)))
         (insert (format "[[%s][%s]]" link description))))))
 
+(defvar pc/people-files '("contacts.org" "people.org")
+  "Files, relative to `org-directory', with the targets of person: links.")
+
+(org-link-set-parameters "person"
+                         :follow #'pc/person-link-follow
+                         :export #'pc/person-link-export)
+
+(defun pc/person-find (key)
+  "Return a marker at the heading whose PERSON property is KEY, or nil."
+  (cl-loop for file in pc/people-files
+           for path = (expand-file-name file org-directory)
+           thereis (and (file-exists-p path)
+                        (with-current-buffer (find-file-noselect path)
+                          (org-with-wide-buffer
+                           (goto-char (point-min))
+                           (when (re-search-forward
+                                  (format "^[ \t]*:PERSON:[ \t]+%s[ \t]*$"
+                                          (regexp-quote key))
+                                          nil t)
+                             (org-back-to-heading t)
+                             (point-marker)))))))
+
+(defun pc/person-link-follow (key _)
+  "Go to the heading of the person with KEY."
+  (let ((marker (or (pc/person-find key)
+                    (user-error "No one has PERSON %s" key))))
+    (pop-to-buffer-same-window (marker-buffer marker))
+    (widen)
+    (goto-char marker)
+    (org-fold-show-context)))
+
+(defun pc/person-link-export (key desc backend _)
+  "Export a person: link as a link to their PUBLIC URL, or as plain text.
+An unknown KEY is an error, so that a typo doesn't quietly drop a link."
+  (let* ((marker (or (pc/person-find key)
+                     (error "person: link to unknown PERSON %s" key)))
+         (url (org-entry-get marker "PUBLIC"))
+         (desc (or desc (org-with-point-at marker (org-get-heading t t t t)))))
+    (cond
+     ((not url) desc)
+     ((org-export-derived-backend-p backend 'md) (format "[%s](%s)" desc url))
+     ((org-export-derived-backend-p backend 'html)
+      (format "<a href=\"%s\">%s</a>" url desc))
+     ((org-export-derived-backend-p backend 'org) (format "[[%s][%s]]" url desc))
+     (t (format "%s (%s)" desc url)))))
+
 (defun pc/export-blog-posts ()
   "Org-export blog-posts.org into the blog repo's content-org/all-posts.org.
 The blog repo's location is read from blog-posts.org's own
