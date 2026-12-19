@@ -1177,6 +1177,14 @@ The link's text is the active region, which it replaces, or asked for."
     (message "Linked %d mentions of %s; save the buffers to keep them"
              linked key)))
 
+(defun pc/remove-howdy-properties (_backend)
+  "Remove howdy's properties, like who an entry was shared with, from
+the buffer being exported.  For `org-export-before-parsing-functions'."
+  (goto-char (point-min))
+  (let ((case-fold-search t))
+    (while (re-search-forward "^[ \t]*:HOWDY_[A-Z_]*:.*\n?" nil t)
+      (replace-match ""))))
+
 (defun pc/export-blog-posts ()
   "Org-export blog-posts.org into the blog repo's content-org/all-posts.org.
 The blog repo's location is read from blog-posts.org's own
@@ -1187,6 +1195,8 @@ HUGO_BASE_DIR keyword."
     (let* ((base-dir (cadr (assoc "HUGO_BASE_DIR" (org-collect-keywords '("HUGO_BASE_DIR")))))
            (outfile (expand-file-name "content-org/all-posts.org" base-dir))
            (org-export-use-babel nil)
+           (org-export-before-parsing-functions
+            (cons #'pc/remove-howdy-properties org-export-before-parsing-functions))
            (pc/ignore-hugo-links-in-export t))
       (org-export-to-file 'org outfile
         nil nil nil nil
