@@ -1244,7 +1244,8 @@ capture timestamp."
      ("j" "Journal (nothing to do)" pc/org-refile-subtree-to-journal)
      ("k" "KILL" pc/dispatch-kill)
      ("w" "Refile" org-refile)
-     ("c" "Copy to clipboard" pc/org-copy-entry)])
+     ("c" "Copy to clipboard" pc/org-copy-entry)
+     ("h" "Howdy share with…" howdy-share-to)])
 
   (map! :map org-mode-map "C-c d" #'pc/dispatch-entry)
 #+end_src
