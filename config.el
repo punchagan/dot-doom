@@ -593,6 +593,17 @@ capture timestamp."
     (org-todo "KILL")
     (pc/org-refile-subtree-to-tasks))
 
+  (defun pc/dispatch-zulip ()
+    "Post the entry to Zulip, or update the message if it was posted.
+Without a destination yet, ask for one instead; post with this again."
+    (interactive)
+    (if (and (org-entry-get nil "ZULIP_REALM")
+             (or (org-entry-get nil "ZULIP_SEND_TO")
+                 (and (org-entry-get nil "ZULIP_STREAM")
+                      (org-entry-get nil "ZULIP_TOPIC"))))
+        (zulip-org-dwim-subtree)
+      (zulip-org-set-destination-subtree)))
+
   ;; transient used to load incidentally via magit-todos' old eager
 ;; startup load; now that magit-todos is properly deferred, this needs
 ;; to be explicit. transient itself is small/built into Emacs 28+, so
@@ -607,7 +618,8 @@ capture timestamp."
      ("k" "KILL" pc/dispatch-kill)
      ("w" "Refile" org-refile)
      ("c" "Copy to clipboard" pc/org-copy-entry)
-     ("h" "Howdy share with…" howdy-share-to)])
+     ("h" "Howdy share with…" howdy-share-to)
+     ("z" "Post to Zulip" pc/dispatch-zulip)])
 
   (map! :map org-mode-map "C-c d" #'pc/dispatch-entry)
 
