@@ -2886,7 +2886,7 @@ otherwise connect without logging in."
     (erc-tls :server server :port 6697 :nick pc/irc-nick :user pc/irc-nick)))
 
 (after! erc
-  (setq erc-autojoin-channels-alist '((Libera.Chat "#emacs" "#org-mode" "#emacsconf"))
+  (setq erc-autojoin-channels-alist '((Libera.Chat "#emacs" "#org-mode" "#emacsconf" "#emacs-social" "#emacs-til"))
         ;; Busy channels are mostly joins and quits otherwise.
         erc-hide-list '("JOIN" "PART" "QUIT")
         erc-track-exclude-types '("JOIN" "PART" "QUIT" "NICK" "MODE")
