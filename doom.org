@@ -419,7 +419,7 @@ here as-is for now, as it is quite well structured and clear.
          ;;calendar
          ;;emms
          everywhere        ; *leave* Emacs!? You must be joking
-         ;;irc               ; how neckbeards socialize
+         irc               ; how neckbeards socialize
          (rss +org)        ; emacs as an RSS reader
          ;;twitter           ; twitter client https://twitter.com/vnought
 
@@ -2858,10 +2858,9 @@ Your Name
 #+end_src
 
 * Chat
-** IRC with ERC
-ERC ships with Emacs, so there's nothing to install, and Doom's =irc= module
-(which uses circe) stays off.  =SPC o I= connects to Libera.Chat and joins the
-channels below.
+** IRC
+Doom's =irc= module (circe) does the heavy lifting; this just registers
+Libera.Chat with it.  =SPC o I= (=irc) connects and joins the channels below.
 
 Until the nick is registered, this connects without logging in.  To register:
 =/msg NickServ REGISTER <password> <email>=, confirm by email, then add a line
@@ -2869,30 +2868,29 @@ to =~/.authinfo.gpg=:
 
 : machine irc.libera.chat login punchagan password <password>
 
-From then on, =pc/irc= finds that entry and logs in with SASL.
+From then on, the SASL password is looked up there at connect time.  When
+there's no entry the lookup returns nil and circe skips SASL.
 #+begin_src emacs-lisp
 (defvar pc/irc-nick "punchagan"
   "My nick on Libera.Chat.")
 
-(defun pc/irc ()
-  "Connect to Libera.Chat with ERC.
-Log in with SASL when auth-source has a password for `pc/irc-nick',
-otherwise connect without logging in."
-  (interactive)
-  (require 'erc)
-  (let* ((server "irc.libera.chat")
-         (registered (auth-source-search :host server :user pc/irc-nick :max 1))
-         (erc-modules (if registered (cons 'sasl erc-modules) erc-modules)))
-    (erc-tls :server server :port 6697 :nick pc/irc-nick :user pc/irc-nick)))
+(defun pc/irc-sasl-password (host)
+  "Return the auth-source password for `pc/irc-nick' on HOST, or nil."
+  (when-let* ((match (car (auth-source-search :host host :user pc/irc-nick :max 1)))
+              (secret (plist-get match :secret)))
+    (if (functionp secret) (funcall secret) secret)))
 
-(after! erc
-  (setq erc-autojoin-channels-alist '((Libera.Chat "#emacs" "#org-mode" "#emacsconf" "#emacs-social" "#emacs-til"))
-        ;; Busy channels are mostly joins and quits otherwise.
-        erc-hide-list '("JOIN" "PART" "QUIT")
-        erc-track-exclude-types '("JOIN" "PART" "QUIT" "NICK" "MODE")
-        erc-kill-buffer-on-part t))
+(after! circe
+  (set-irc-server! "irc.libera.chat"
+    `(:tls t
+      :port 6697
+      :nick ,pc/irc-nick
+      :user ,pc/irc-nick
+      :sasl-username ,pc/irc-nick
+      :sasl-password pc/irc-sasl-password
+      :channels ("#emacs" "#org-mode" "#emacsconf" "#emacs-social" "#emacs-til"))))
 
-(map! :leader :desc "IRC (Libera.Chat)" "o I" #'pc/irc)
+(map! :leader :desc "IRC (Libera.Chat)" "o I" #'=irc)
 #+end_src
 
 * COMMENT Local Variables

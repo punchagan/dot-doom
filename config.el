@@ -1852,22 +1852,20 @@ Warn, rather than skip silently, when the backup can't happen."
 (defvar pc/irc-nick "punchagan"
   "My nick on Libera.Chat.")
 
-(defun pc/irc ()
-  "Connect to Libera.Chat with ERC.
-Log in with SASL when auth-source has a password for `pc/irc-nick',
-otherwise connect without logging in."
-  (interactive)
-  (require 'erc)
-  (let* ((server "irc.libera.chat")
-         (registered (auth-source-search :host server :user pc/irc-nick :max 1))
-         (erc-modules (if registered (cons 'sasl erc-modules) erc-modules)))
-    (erc-tls :server server :port 6697 :nick pc/irc-nick :user pc/irc-nick)))
+(defun pc/irc-sasl-password (host)
+  "Return the auth-source password for `pc/irc-nick' on HOST, or nil."
+  (when-let* ((match (car (auth-source-search :host host :user pc/irc-nick :max 1)))
+              (secret (plist-get match :secret)))
+    (if (functionp secret) (funcall secret) secret)))
 
-(after! erc
-  (setq erc-autojoin-channels-alist '((Libera.Chat "#emacs" "#org-mode" "#emacsconf" "#emacs-social" "#emacs-til"))
-        ;; Busy channels are mostly joins and quits otherwise.
-        erc-hide-list '("JOIN" "PART" "QUIT")
-        erc-track-exclude-types '("JOIN" "PART" "QUIT" "NICK" "MODE")
-        erc-kill-buffer-on-part t))
+(after! circe
+  (set-irc-server! "irc.libera.chat"
+    `(:tls t
+      :port 6697
+      :nick ,pc/irc-nick
+      :user ,pc/irc-nick
+      :sasl-username ,pc/irc-nick
+      :sasl-password pc/irc-sasl-password
+      :channels ("#emacs" "#org-mode" "#emacsconf" "#emacs-social" "#emacs-til"))))
 
-(map! :leader :desc "IRC (Libera.Chat)" "o I" #'pc/irc)
+(map! :leader :desc "IRC (Libera.Chat)" "o I" #'=irc)
