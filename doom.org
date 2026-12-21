@@ -1581,6 +1581,20 @@ path the recording will have once processed) when given."
 #+BEGIN_SRC emacs-lisp
   (use-package! markdown-mode :defer t)
 #+END_SRC
+*** Org to GitHub-flavoured markdown
+=ox-gfm= (installed in the Zulip section) adds fenced code blocks,
+pipe tables and =~~strike~~= over the plain =md= backend. Load it
+with =ox=, same as ox-reveal, and add it to =org-export-backends= so
+it also shows up in Doom's =+org/export-to-clipboard= prompt -- that
+list is only read when =ox= loads, so adding to it doesn't load
+anything by itself.
+#+begin_src emacs-lisp
+(use-package! ox-gfm
+  :defer t)
+(after! ox
+  (add-to-list 'org-export-backends 'gfm)
+  (require 'ox-gfm))
+#+end_src
 *** Markdown toc
 #+BEGIN_SRC emacs-lisp
   (use-package! markdown-toc :defer t)

@@ -865,6 +865,12 @@ path the recording will have once processed) when given."
 
   (use-package! markdown-mode :defer t)
 
+(use-package! ox-gfm
+  :defer t)
+(after! ox
+  (add-to-list 'org-export-backends 'gfm)
+  (require 'ox-gfm))
+
   (use-package! markdown-toc :defer t)
 
 ;; Same reasoning as ox-reveal: registers an export backend on load,
