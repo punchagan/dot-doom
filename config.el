@@ -516,15 +516,44 @@ DRAFT keyword loses its box and looks like plain text."
                  "* DRAFT %U\n:PROPERTIES:\n:CREATED: %U\n:END:\n%?\n%a\n"
                  :prepend t))
 
-  (defun pc/org-copy-entry ()
-    "Copy the current entry (subtree, properties stripped) to the kill ring."
-    (interactive)
-    (let ((text (pc/strip-property-drawer
+  (defun pc/org-copy-entry (backend &optional clean)
+    "Copy the current entry to the kill ring, as BACKEND.
+`org' (the default) copies the raw subtree with its property drawer
+stripped. Any other backend (gfm, md) exports that same text --
+the whole subtree, folded or not -- body-only and without a table
+of contents. Unlike Doom's `+org/export-to-clipboard', which exports
+the visible part of the whole buffer (or the region).
+
+With CLEAN (prefix arg, or `pc/org-copy-entry-clean'), drop TODO
+keywords and tags too -- for org, by running it through the org
+exporter instead of copying it raw."
+    (interactive
+     (list (intern (completing-read "Copy as: " '("org" "gfm" "md")
+                                    nil t nil nil "org"))
+           current-prefix-arg))
+    (let* ((raw (pc/strip-property-drawer
                  (buffer-substring-no-properties
                   (save-excursion (org-back-to-heading t) (point))
-                  (save-excursion (org-end-of-subtree t t) (point))))))
+                  (save-excursion (org-end-of-subtree t t) (point)))))
+           ;; Export the raw text rather than `org-export-as' with
+           ;; SUBTREEP: that turns the heading into the document title,
+           ;; which body-only output then drops.
+           (text (if (and (eq backend 'org) (not clean))
+                     raw
+                   (require (intern (format "ox-%s" backend)))
+                   (org-export-string-as
+                    raw backend t
+                    `(:with-toc nil
+                      ,@(when clean '(:with-todo-keywords nil :with-tags nil)))))))
       (kill-new text)
-      (message "Copied entry to kill ring")))
+      (message "Copied entry as %s%s" backend (if clean " (clean)" ""))))
+
+  (defun pc/org-copy-entry-clean (backend)
+    "`pc/org-copy-entry', without TODO keywords and tags."
+    (interactive
+     (list (intern (completing-read "Copy (clean) as: " '("org" "gfm" "md")
+                                    nil t nil nil "gfm"))))
+    (pc/org-copy-entry backend t))
 
   (defun pc/org-refile-subtree-to-tasks ()
     "Refile the current subtree to the top of tasks.org -- a flat
@@ -617,7 +646,8 @@ Without a destination yet, ask for one instead; post with this again."
      ("j" "Journal (nothing to do)" pc/org-refile-subtree-to-journal)
      ("k" "KILL" pc/dispatch-kill)
      ("w" "Refile" org-refile)
-     ("c" "Copy to clipboard" pc/org-copy-entry)
+     ("c" "Copy to clipboard (org/gfm/md)" pc/org-copy-entry)
+     ("C" "Copy, without TODO/tags" pc/org-copy-entry-clean)
      ("h" "Howdy share with…" howdy-share-to)
      ("z" "Post to Zulip" pc/dispatch-zulip)])
 
