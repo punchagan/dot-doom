@@ -2078,6 +2078,10 @@ between START-DAY and END-DAY, inclusive, ordered chronologically by
 that date. Entries are left in place; this only reads and copies.
 Each entry's own property drawer is stripped from the copy.
 
+Once an entry is copied, its descendants are skipped: they're already
+in the copy, and they'd otherwise match again on their own, since
+they inherit TAG and (without a :CREATED: of their own) the date.
+
 Skips blog-posts.org and draft-blog-posts.org -- these hold the
 weekly posts themselves (and drafts thereof), so scanning them here
 would fold earlier weekly posts, or the in-progress one, back into
@@ -2089,11 +2093,12 @@ themselves."
      (lambda ()
        (let ((date (pc/entry-date-at-point)))
          (when (and date (<= start-day date end-day))
-           (push (cons date
-                       (pc/strip-property-drawer
-                        (buffer-substring-no-properties
-                         (point) (save-excursion (org-end-of-subtree t t) (point)))))
-                 entries))))
+           (let ((end (save-excursion (org-end-of-subtree t t) (point))))
+             (push (cons date
+                         (pc/strip-property-drawer
+                          (buffer-substring-no-properties (point) end)))
+                   entries)
+             (setq org-map-continue-from end)))))
      tag
      (seq-remove (lambda (f) (member f blog-files)) (org-agenda-files)))
     (mapcar #'cdr (sort entries (lambda (a b) (< (car a) (car b)))))))
