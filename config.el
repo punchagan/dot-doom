@@ -259,12 +259,6 @@
   (use-package! git-modes
     :defer t)
 
-  ;; Highlight diffs
-  (use-package! diff-hl
-    :defer
-    :config
-    (global-diff-hl-mode))
-
   (use-package! magit-todos
     :hook (magit-status-mode . magit-todos-mode)
     :config
