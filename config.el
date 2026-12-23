@@ -80,6 +80,7 @@
     "Tangle the file to update doom config files."
     (interactive "P")
     (let* ((time (current-time))
+           (org-src-preserve-indentation t)
            (org-babel-tangle-comment-format-beg "%source-name starts here"))
       (when current-prefix-arg
         ;; Make and load init.el
