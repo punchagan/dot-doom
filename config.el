@@ -1807,6 +1807,34 @@ Warn, rather than skip silently, when the backup can't happen."
         ("C-c H" . howdy-agenda-contacted)
         ("C-c U" . howdy-agenda-untrack-contact)))
 
+(defvar pc/howdy-wa-import-interval (* 4 60 60)
+  "Seconds between WhatsApp imports.")
+
+(defvar pc/howdy-wa-import-idle (* 5 60)
+  "Seconds Emacs should be idle before a WhatsApp import.")
+
+(defvar pc/howdy-wa-import-last nil
+  "When the last scheduled WhatsApp import started, or nil.")
+
+(defvar pc/howdy-wa-import-timer nil
+  "Timer that checks whether a WhatsApp import is due.")
+
+(defun pc/howdy-wa-import-if-due ()
+  "Import from WhatsApp if Emacs is idle and the last import is old enough."
+  (let ((idle (current-idle-time)))
+    (when (and idle
+               (>= (float-time idle) pc/howdy-wa-import-idle)
+               (or (not pc/howdy-wa-import-last)
+                   (>= (float-time (time-since pc/howdy-wa-import-last))
+                       pc/howdy-wa-import-interval)))
+      (setq pc/howdy-wa-import-last (current-time))
+      (howdy-wa-import nil t))))
+
+(when (timerp pc/howdy-wa-import-timer)
+  (cancel-timer pc/howdy-wa-import-timer))
+(setq pc/howdy-wa-import-timer
+      (run-with-timer 300 300 #'pc/howdy-wa-import-if-due))
+
 (use-package! org-novelist
   :defer t
   :commands (org-novelist-new-story
